@@ -1099,10 +1099,16 @@
       const det = data.detector || {};
       if (det.model_name) $("spec-model-name").textContent = det.model_name;
 
-      if (det.state === "loaded" || det.state === "ready_to_load") {
+      if (det.state === "loaded" || det.state === "ready_to_load" || det.state === "cloud_gpu_ready") {
         dot.className = "status-dot dot-ok";
-        text.textContent = det.state === "loaded" ? "Model ready" : "API ready";
-        if ($("card-detect-status")) $("card-detect-status").textContent = det.state === "loaded" ? "MODEL ONLINE" : "API ONLINE";
+        text.textContent = det.state === "cloud_gpu_ready"
+          ? "Cloud ML ready"
+          : (det.state === "loaded" ? "Model ready" : "API ready");
+        if ($("card-detect-status")) {
+          $("card-detect-status").textContent = det.state === "cloud_gpu_ready"
+            ? "CLOUD ML ONLINE"
+            : (det.state === "loaded" ? "MODEL ONLINE" : "API ONLINE");
+        }
         banner.hidden = true;
       } else if (det.state === "simulated") {
         dot.className = "status-dot dot-warn";
