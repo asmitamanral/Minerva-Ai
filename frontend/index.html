@@ -981,9 +981,10 @@
         <span id="lr-status-pill" class="hud-sublabel">INCOMPLETE</span>
       </div>
 
-      <!-- Interactive Narrated Briefing Player (Portrait + Subtitles + Optional Voice) -->
+      <!-- Interactive Narrated Briefing Player (Auto-plays real .mp4 with sound when present; falls back to guided briefing) -->
       <div class="cyber-panel lr-player spotlight" id="lr-player" aria-label="Interactive narrated lesson briefing">
-        <div class="lr-player-stage">
+        <video id="lr-video" class="lr-real-video" controls playsinline preload="metadata" hidden></video>
+        <div class="lr-player-stage" id="lr-player-stage">
           <img id="lr-player-img" src="/static/assets/hero-identity.jpg" alt="Lesson presenter portrait" class="lr-player-img" />
           <div class="lr-player-fade" aria-hidden="true"></div>
           <div class="lr-player-hud mono">
@@ -995,7 +996,7 @@
           </div>
           <div class="lr-captions" id="lr-captions">Press Play to start the guided briefing for this module.</div>
         </div>
-        <div class="lr-player-controls">
+        <div class="lr-player-controls" id="lr-player-controls">
           <button type="button" class="btn btn-primary btn-glow" id="lr-play-btn">▶ Play Briefing</button>
           <button type="button" class="btn btn-secondary" id="lr-restart-btn">↺ Restart</button>
           <button type="button" class="btn btn-secondary" id="lr-voice-btn">Voice: OFF</button>

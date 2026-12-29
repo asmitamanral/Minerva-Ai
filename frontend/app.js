@@ -3054,6 +3054,27 @@
   function initLessonPlayer(lesson) {
     stopLessonPlayer(true);
 
+    // Auto-detect real talking-head MP4 video with sound if present in /static/assets/videos/
+    const vid = $("lr-video");
+    const stage = $("lr-player-stage");
+    const controls = $("lr-player-controls");
+    if (vid && stage && controls) {
+      vid.pause();
+      vid.hidden = true;
+      stage.hidden = false;
+      controls.hidden = false;
+      const vidUrl = `/static/assets/videos/${lesson.id}.mp4`;
+      fetch(vidUrl, { method: "HEAD" }).then((r) => {
+        if (activeLessonId !== lesson.id) return;
+        if (r.ok) {
+          vid.src = vidUrl;
+          vid.hidden = false;
+          stage.hidden = true;
+          controls.hidden = true;
+        }
+      }).catch(() => {});
+    }
+
     const img = $("lr-player-img");
     if (img) {
       img.src = LESSON_PORTRAITS[lesson.id] || "/static/assets/hero-identity.jpg";
