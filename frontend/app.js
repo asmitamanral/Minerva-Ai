@@ -3060,25 +3060,24 @@
   function initLessonPlayer(lesson) {
     stopLessonPlayer(true);
 
-    // Auto-detect real talking-head MP4 video with sound if present in /static/assets/videos/
+    // Show real SadTalker lip-synced MP4 video immediately (fallback to stage only on error)
     const vid = $("lr-video");
     const stage = $("lr-player-stage");
     const controls = $("lr-player-controls");
     if (vid && stage && controls) {
-      vid.pause();
-      vid.hidden = true;
-      stage.hidden = false;
-      controls.hidden = false;
       const vidUrl = `/static/assets/videos/${lesson.id}.mp4?v=3`;
-      fetch(vidUrl, { method: "HEAD" }).then((r) => {
+      vid.pause();
+      vid.onerror = () => {
         if (activeLessonId !== lesson.id) return;
-        if (r.ok) {
-          vid.src = vidUrl;
-          vid.hidden = false;
-          stage.hidden = true;
-          controls.hidden = true;
-        }
-      }).catch(() => {});
+        vid.hidden = true;
+        stage.hidden = false;
+        controls.hidden = false;
+      };
+      vid.src = vidUrl;
+      vid.load();
+      vid.hidden = false;
+      stage.hidden = true;
+      controls.hidden = true;
     }
 
     const img = $("lr-player-img");
