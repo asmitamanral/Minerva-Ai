@@ -3342,12 +3342,12 @@
 
   function drawBarChart(canvasId, items, unitSuffix = "") {
     const canvas = $(canvasId);
-    if (!canvas) return;
+    if (!canvas || !items || !items.length) return;
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     const w = Math.max(300, rect.width || 500);
-    const h = 200;
+    const h = 212;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -3355,40 +3355,174 @@
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
     ctx.clearRect(0, 0, w, h);
 
-    const maxVal = Math.max(...items.map((x) => x.value));
-    const padX = 24;
-    const padTop = 28;
-    const padBot = 36;
+    // Subtle ambient cyber-void radial backdrop
+    if (!isLight) {
+      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.42, 12, w * 0.5, h * 0.5, w * 0.65);
+      bgGrad.addColorStop(0, "rgba(0, 240, 255, 0.08)");
+      bgGrad.addColorStop(0.55, "rgba(157, 78, 221, 0.05)");
+      bgGrad.addColorStop(1, "rgba(3, 2, 8, 0.15)");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    const maxVal = Math.max(1e-6, ...items.map((x) => Math.max(0, Number(x.value) || 0)));
+    const padX = 28;
+    const padTop = 34;
+    const padBot = 38;
     const ch = h - padTop - padBot;
     const slotW = (w - padX * 2) / items.length;
 
-    ctx.strokeStyle = isLight ? "rgba(20,22,24,0.1)" : "rgba(255,255,255,0.08)";
-    ctx.lineWidth = 1;
-    for (let g = 0; g <= 2; g++) {
-      const gy = padTop + (ch * g) / 2;
-      ctx.beginPath(); ctx.moveTo(padX, gy); ctx.lineTo(w - padX, gy); ctx.stroke();
+    // Dotted telemetry horizontal grid + subtle side ticks
+    ctx.save();
+    for (let g = 0; g <= 4; g++) {
+      const gy = padTop + (ch * g) / 4;
+      ctx.strokeStyle = isLight
+        ? (g === 4 ? "rgba(20,22,24,0.28)" : "rgba(20,22,24,0.08)")
+        : (g === 4 ? "rgba(0,240,255,0.42)" : "rgba(0,240,255,0.11)");
+      ctx.lineWidth = g === 4 ? 1.2 : 1;
+      ctx.setLineDash(g === 4 ? [] : [3, 5]);
+      ctx.beginPath();
+      ctx.moveTo(padX, gy);
+      ctx.lineTo(w - padX, gy);
+      ctx.stroke();
+
+      // Tiny axis tick marks
+      ctx.setLineDash([]);
+      ctx.fillStyle = isLight ? "rgba(20,22,24,0.35)" : "rgba(0,240,255,0.48)";
+      ctx.fillRect(padX - 6, gy - 0.5, 4, 1);
+      ctx.fillRect(w - padX + 2, gy - 0.5, 4, 1);
     }
+    ctx.restore();
+
+    const hexToRgba = (hex, alpha) => {
+      const clean = (hex || "#00f0ff").replace("#", "");
+      if (clean.length !== 6) return `rgba(0,240,255,${alpha})`;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    };
+
+    const peaks = [];
 
     items.forEach((it, idx) => {
-      const bx = padX + idx * slotW + slotW * 0.2;
-      const bw = slotW * 0.6;
-      const bh = (it.value / maxVal) * ch;
+      const val = Math.max(0, Number(it.value) || 0);
+      const bx = padX + idx * slotW + slotW * 0.18;
+      const bw = Math.min(84, slotW * 0.64);
+      const cx = padX + idx * slotW + slotW * 0.5;
+      const bxCentered = cx - bw / 2;
+      const bh = Math.max(val > 0 ? 6 : 2, (val / maxVal) * ch);
       const by = padTop + ch - bh;
+      peaks.push({ x: cx, y: by, color: it.color });
 
-      ctx.fillStyle = it.color;
-      ctx.globalAlpha = 0.88;
-      ctx.fillRect(bx, by, bw, bh);
-      ctx.globalAlpha = 1;
+      // Translucent background capacity track
+      ctx.fillStyle = isLight ? "rgba(20,22,24,0.05)" : "rgba(255,255,255,0.035)";
+      ctx.fillRect(bxCentered, padTop, bw, ch);
+      ctx.strokeStyle = isLight ? "rgba(20,22,24,0.09)" : "rgba(255,255,255,0.07)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bxCentered, padTop, bw, ch);
+
+      // Luminous vertical gradient column
+      const grad = ctx.createLinearGradient(0, by, 0, padTop + ch);
+      grad.addColorStop(0, hexToRgba(it.color, 0.96));
+      grad.addColorStop(0.55, hexToRgba(it.color, 0.52));
+      grad.addColorStop(1, hexToRgba(it.color, 0.12));
+
+      ctx.save();
+      if (!isLight) {
+        ctx.shadowColor = it.color;
+        ctx.shadowBlur = 16;
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(bxCentered, by, bw, bh);
+      ctx.restore();
+
+      // Segmented LED micro-notches inside bar
+      ctx.fillStyle = isLight ? "rgba(255,255,255,0.45)" : "rgba(3,2,8,0.42)";
+      for (let sy = by + 6; sy < padTop + ch - 3; sy += 6) {
+        ctx.fillRect(bxCentered, sy, bw, 1.5);
+      }
+
+      // Crisp inner side glow borders
+      ctx.strokeStyle = hexToRgba(it.color, 0.65);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(bxCentered + 0.5, padTop + ch);
+      ctx.lineTo(bxCentered + 0.5, by);
+      ctx.lineTo(bxCentered + bw - 0.5, by);
+      ctx.lineTo(bxCentered + bw - 0.5, padTop + ch);
+      ctx.stroke();
+
+      // Bright laser top cap
+      ctx.save();
+      if (!isLight) {
+        ctx.shadowColor = "#ffffff";
+        ctx.shadowBlur = 10;
+      }
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(bxCentered - 2, by - 1.5, bw + 4, 2.5);
+      ctx.restore();
+
+      // Subtle floating HUD value pill above bar
+      const valText = `${it.prefix || ""}${it.value}${unitSuffix}`;
+      ctx.font = "700 10px 'JetBrains Mono', ui-monospace, monospace";
+      const tw = ctx.measureText(valText).width;
+      const pw = tw + 12;
+      const ph = 16;
+      const px = cx - pw / 2;
+      const py = Math.max(4, by - 25);
+
+      ctx.fillStyle = isLight ? "rgba(255,255,255,0.9)" : "rgba(8,10,20,0.88)";
+      ctx.strokeStyle = hexToRgba(it.color, 0.78);
+      ctx.lineWidth = 1;
+      ctx.fillRect(px, py, pw, ph);
+      ctx.strokeRect(px, py, pw, ph);
 
       ctx.textAlign = "center";
-      ctx.font = "700 10px 'JetBrains Mono', ui-monospace, monospace";
-      ctx.fillStyle = isLight ? "#141618" : "#f8f9fa";
-      ctx.fillText(`${it.prefix || ""}${it.value}${unitSuffix}`, bx + bw / 2, by - 7);
+      ctx.fillStyle = isLight ? "#141618" : "#f8fafc";
+      ctx.fillText(valText, cx, py + 11.5);
 
+      // X-axis label
       ctx.font = "600 9px 'JetBrains Mono', ui-monospace, monospace";
       ctx.fillStyle = isLight ? "#4b5259" : "#94a3b8";
-      ctx.fillText(it.label, bx + bw / 2, h - 14);
+      ctx.fillText(it.label, cx, h - 14);
     });
+
+    // Glowing holographic trend spline connecting peaks
+    if (peaks.length >= 2) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(peaks[0].x, peaks[0].y);
+      for (let i = 1; i < peaks.length; i++) {
+        const prev = peaks[i - 1];
+        const cur = peaks[i];
+        const mx = (prev.x + cur.x) / 2;
+        ctx.bezierCurveTo(mx, prev.y, mx, cur.y, cur.x, cur.y);
+      }
+      ctx.strokeStyle = isLight ? "rgba(20,22,24,0.35)" : "rgba(255,255,255,0.52)";
+      ctx.lineWidth = 1.4;
+      if (!isLight) {
+        ctx.shadowColor = "#00f0ff";
+        ctx.shadowBlur = 10;
+      }
+      ctx.stroke();
+
+      // Diamond peak nodes
+      peaks.forEach((p) => {
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - 4);
+        ctx.lineTo(p.x + 4, p.y);
+        ctx.lineTo(p.x, p.y + 4);
+        ctx.lineTo(p.x - 4, p.y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(p.x - 1, p.y - 1, 2, 2);
+      });
+      ctx.restore();
+    }
+
     ctx.textAlign = "left";
   }
 
