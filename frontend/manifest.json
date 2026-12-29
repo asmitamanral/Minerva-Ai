@@ -1,0 +1,17 @@
+{
+  "name": "MinervaAI — Digital Trust & Identity Protection",
+  "short_name": "MinervaAI",
+  "description": "Privacy-first AI media detection, image forensics, financial fraud protection, and cyber awareness.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030208",
+  "theme_color": "#030208",
+  "icons": [
+    {
+      "src": "/static/assets/hero-identity.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
