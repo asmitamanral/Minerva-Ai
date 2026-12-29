@@ -3069,7 +3069,7 @@
       vid.hidden = true;
       stage.hidden = false;
       controls.hidden = false;
-      const vidUrl = `/static/assets/videos/${lesson.id}.mp4`;
+      const vidUrl = `/static/assets/videos/${lesson.id}.mp4?v=2`;
       fetch(vidUrl, { method: "HEAD" }).then((r) => {
         if (activeLessonId !== lesson.id) return;
         if (r.ok) {
