@@ -1002,7 +1002,9 @@
 
       <!-- Interactive Narrated Briefing Player (Auto-plays real .mp4 with sound when present; falls back to guided briefing) -->
       <div class="cyber-panel lr-player spotlight" id="lr-player" aria-label="Interactive narrated lesson briefing">
-        <video id="lr-video" class="lr-real-video" controls playsinline preload="metadata" hidden></video>
+        <video id="lr-video" class="lr-real-video" controls playsinline preload="metadata" hidden>
+          <track id="lr-video-track" kind="subtitles" srclang="en" label="English" default />
+        </video>
         <div class="lr-player-stage" id="lr-player-stage">
           <img id="lr-player-img" src="/static/assets/hero-identity.jpg" alt="Lesson presenter portrait" class="lr-player-img" />
           <div class="lr-player-fade" aria-hidden="true"></div>
@@ -1021,6 +1023,16 @@
           <button type="button" class="btn btn-secondary" id="lr-voice-btn">Voice: OFF</button>
           <div class="lr-player-track"><div class="lr-player-fill" id="lr-player-fill"></div></div>
         </div>
+      </div>
+
+      <div class="cyber-panel lr-transcript-card spotlight" id="lr-transcript-card">
+        <div class="card-header-row">
+          <span class="eyebrow mono">// FULL LESSON TRANSCRIPT &amp; CAPTIONS</span>
+          <div class="fin-action-row">
+            <button type="button" class="btn-chip" id="lr-copy-transcript">Copy Transcript</button>
+          </div>
+        </div>
+        <p class="lr-transcript-text" id="lr-transcript-text"></p>
       </div>
 
       <div class="cyber-panel lr-stat-banner spotlight">

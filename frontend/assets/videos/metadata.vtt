@@ -1,0 +1,13 @@
+﻿WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Every raw photo from your phone can carry hidden EXIF metadata, including your device model,
+
+00:00:08.000 --> 00:00:14.500
+exact timestamp, and sometimes GPS coordinates. Before sharing personal photos publicly,
+
+00:00:14.500 --> 00:00:21.000
+run them through MinervaAI Forensics Lab scrubber to strip hidden tags. On the other hand,
+
+00:00:21.000 --> 00:00:31.000
+if you receive a suspicious file as evidence, never scrub it first. Record its SHA-256 fingerprint to prove the original stayed untouched.

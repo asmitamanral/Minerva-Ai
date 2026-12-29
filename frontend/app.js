@@ -3066,16 +3066,50 @@
     recovery: "recovery.mp4",
   };
 
+  const LESSON_TRANSCRIPTS = {
+    detectors:
+      "Welcome to MinervaAI Academy. Today we are looking at how AI image detectors actually work, and why you should never treat a score as proof. Detectors like Smaug compare visual texture and lighting patterns against training data. A score of 0.92 does not mean an image is legally proven fake. Heavy social media compression, beauty filters, and screenshots can all cause false alarms. Always pair an automated score with source checks, metadata inspection, and human judgment.",
+    metadata:
+      "Every raw photo from your phone can carry hidden EXIF metadata, including your device model, exact timestamp, and sometimes GPS coordinates. Before sharing personal photos publicly, run them through MinervaAI Forensics Lab scrubber to strip hidden tags. On the other hand, if you receive a suspicious file as evidence, never scrub it first. Record its SHA-256 fingerprint to prove the original stayed untouched.",
+    impersonation:
+      "Modern impersonation scams often rely on fear and urgency. In 2024 alone, imposter scams caused nearly three billion dollars in reported FTC losses. Remember this simple rule: real banks, police, and government agencies will never conduct a digital arrest over video call, demand secrecy, or ask for clearance transfers. Always hang up and call back using an official verified number.",
+    accounts:
+      "You can dramatically lower your risk of account takeover in ten minutes. Start with strong unique passwords stored in a password manager. Switch from SMS codes to an authenticator app or passkey for two-factor authentication. Turn on SIM-swap protection with your mobile carrier, and save your offline recovery keys somewhere safe.",
+    deepfakes:
+      "Just a few seconds of public video can now be used to clone someone's voice. Because visual flaws are getting harder to spot, focus on context instead of pixels. Agree on a private family or team safe word for emergency or money requests, and always verify urgent invoice or bank changes over a second independent channel.",
+    recovery:
+      "If you discover a fake profile or altered image using your identity, stay calm and follow this order. First fifteen minutes: preserve untouched screenshots, exact URLs, and SHA-256 hashes before confronting anyone. Next fifteen: lock down passwords, rotate two-factor authentication, and alert your bank if money is at risk. Final thirty: file platform takedowns using Identity Vault and report at cybercrime.gov.in, 1930, ic3.gov, or stopncii.org.",
+  };
+
   function initLessonPlayer(lesson) {
     stopLessonPlayer(true);
 
-    // Show real SadTalker lip-synced MP4 video immediately (fallback to stage only on error)
+    const file = LESSON_VIDEOS[lesson.id] || `${lesson.id}.mp4`;
+    const baseName = file.replace(/\.mp4$/i, "");
+
+    // Wire full transcript card + copy button
+    const txEl = $("lr-transcript-text");
+    if (txEl) txEl.textContent = LESSON_TRANSCRIPTS[lesson.id] || `${lesson.title}. ${lesson.subtitle}`;
+    const copyBtn = $("lr-copy-transcript");
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(txEl?.textContent || "");
+          showToast("Copied lesson transcript");
+        } catch {
+          showToast("Copy failed");
+        }
+      };
+    }
+
+    // Show real SadTalker lip-synced MP4 video immediately with WebVTT captions (fallback to stage only on error)
     const vid = $("lr-video");
+    const track = $("lr-video-track");
     const stage = $("lr-player-stage");
     const controls = $("lr-player-controls");
     if (vid && stage && controls) {
-      const file = LESSON_VIDEOS[lesson.id] || `${lesson.id}.mp4`;
       const vidUrl = `/static/assets/videos/${file}?v=3`;
+      if (track) track.src = `/static/assets/videos/${baseName}.vtt?v=1`;
       vid.pause();
       vid.onerror = () => {
         if (activeLessonId !== lesson.id) return;

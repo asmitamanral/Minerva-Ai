@@ -1041,6 +1041,25 @@ h3 { font-family: var(--font-display); font-size: 0.96rem; font-weight: 700; let
   outline: none;
 }
 
+.lr-real-video::cue {
+  background: rgba(3, 2, 8, 0.85);
+  color: #f8fafc;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.lr-transcript-card {
+  margin-bottom: 1.35rem;
+  border-color: var(--border-cyan);
+}
+
+.lr-transcript-text {
+  margin: 0.65rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
 .lr-player-img {
   position: absolute;
   inset: 0;

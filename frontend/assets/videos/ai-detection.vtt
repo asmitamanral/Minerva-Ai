@@ -1,0 +1,16 @@
+﻿WEBVTT
+
+00:00:00.000 --> 00:00:07.500
+Welcome to MinervaAI Academy. Today we are looking at how AI image detectors actually work,
+
+00:00:07.500 --> 00:00:13.000
+and why you should never treat a score as proof. Detectors like Smaug compare visual texture
+
+00:00:13.000 --> 00:00:19.500
+and lighting patterns against training data. A score of 0.92 does not mean an image is legally proven fake.
+
+00:00:19.500 --> 00:00:26.000
+Heavy social media compression, beauty filters, and screenshots can all cause false alarms.
+
+00:00:26.000 --> 00:00:35.000
+Always pair an automated score with source checks, metadata inspection, and human judgment.
