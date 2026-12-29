@@ -143,6 +143,27 @@ async def health_check():
         active_detector = simulated_detector.status()
     else:
         active_detector = real_status
+        import os
+
+        cloud_url = os.getenv("MINERVAAI_CLOUD_GPU_URL", "").strip()
+        if not active_detector.get("ready") and cloud_url:
+            active_detector = {
+                **active_detector,
+                "state": "cloud_gpu_ready",
+                "ready": True,
+                "device": "cloud_gpu",
+                "missing_dependencies": [],
+                "message": "Connected to external Cloud GPU worker for live AI image and video detection.",
+            }
+        elif not active_detector.get("ready") and os.getenv("VERCEL"):
+            active_detector = {
+                **active_detector,
+                "message": (
+                    "Live ML worker is currently offline on this serverless deployment. "
+                    "Forensics Lab, ELA, Metadata Scrubber, Financial Safety Centre, Academy, "
+                    "Legal Playbook, and PDF Exports are fully live!"
+                ),
+            }
 
     return {
         "status": "ok",
@@ -264,19 +285,67 @@ async def detect_image(
         try:
             output = await run_in_threadpool(detector.predict, validated.image)
         except DetectorUnavailableError as exc:
-            return JSONResponse(
-                status_code=503,
-                content={
-                    "report_id": report_id,
-                    "status": "failed",
-                    "timestamp": timestamp,
-                    "error": {
-                        "code": "MODEL_UNAVAILABLE",
-                        "message": str(exc),
-                        "can_use_simulated_preview": ALLOW_SIMULATED_PREVIEW,
+            import os
+
+            cloud_url = os.getenv("MINERVAAI_CLOUD_GPU_URL", "").strip().rstrip("/")
+            if cloud_url and not use_simulated:
+                import httpx
+                from backend.detector import DetectionOutput
+
+                buf = __import__("io").BytesIO()
+                validated.image.save(buf, format="PNG")
+                headers = {}
+                token = os.getenv("MINERVAAI_CLOUD_GPU_TOKEN", "").strip()
+                if token:
+                    headers["Authorization"] = f"Bearer {token}"
+                try:
+                    async with httpx.AsyncClient(timeout=90.0) as client:
+                        resp = await client.post(
+                            f"{cloud_url}/v1/detect/image",
+                            files={"file": (validated.original_filename or "image.png", buf.getvalue(), "image/png")},
+                            headers=headers,
+                        )
+                    resp.raise_for_status()
+                    cdata = resp.json()
+                    output = DetectionOutput(
+                        prediction=cdata["prediction"],
+                        prediction_label=cdata["prediction_label"],
+                        score=float(cdata["score"]),
+                        threshold=float(cdata.get("threshold", 0.5)),
+                        model_name=cdata.get("model_name", "abacusai/Smaug-AI-Image-Detector"),
+                        model_version=cdata.get("model_version", "cloud"),
+                        device=f"cloud-{cdata.get('device', 'gpu')}",
+                        inference_ms=int(cdata.get("inference_ms", 0)),
+                        is_simulated=False,
+                        raw_output_note="Proxied to configured Cloud GPU worker.",
+                    )
+                except Exception as cloud_exc:
+                    return JSONResponse(
+                        status_code=502,
+                        content={
+                            "report_id": report_id,
+                            "status": "failed",
+                            "timestamp": timestamp,
+                            "error": {
+                                "code": "CLOUD_GPU_UNREACHABLE",
+                                "message": f"Cloud GPU worker could not analyze image: {cloud_exc}",
+                            },
+                        },
+                    )
+            else:
+                return JSONResponse(
+                    status_code=503,
+                    content={
+                        "report_id": report_id,
+                        "status": "failed",
+                        "timestamp": timestamp,
+                        "error": {
+                            "code": "MODEL_UNAVAILABLE",
+                            "message": str(exc),
+                            "can_use_simulated_preview": ALLOW_SIMULATED_PREVIEW,
+                        },
                     },
-                },
-            )
+                )
         except Exception:
             return JSONResponse(
                 status_code=500,

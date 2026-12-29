@@ -68,6 +68,43 @@ def health():
     }
 
 
+@app.post("/v1/detect/image")
+async def detect_image(
+    file: UploadFile = File(...),
+    authorization: str | None = Header(default=None),
+):
+    """Score a single uploaded image on the Cloud GPU with Smaug."""
+    import io
+
+    _check_auth(authorization)
+    start = time.perf_counter()
+    data = await file.read(10 * 1024 * 1024 + 1)
+    if len(data) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Image exceeds 10 MB limit.")
+    try:
+        pil = Image.open(io.BytesIO(data)).convert("RGB")
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Invalid image file.") from exc
+
+    detector = _get_detector()
+    crops = 3 if _device == "cuda" else 1
+    score = float(max(0.0, min(1.0, float(detector(pil, crops=crops)))))
+    elapsed_ms = int((time.perf_counter() - start) * 1000)
+    return {
+        "prediction": "ai_generated_estimate" if score >= 0.5 else "no_strong_ai_signal",
+        "prediction_label": (
+            "Potentially AI-generated (estimate)" if score >= 0.5 else "No strong AI-generation signal detected"
+        ),
+        "score": round(score, 4),
+        "threshold": 0.5,
+        "model_name": MODEL_ID,
+        "model_version": MODEL_REV[:8],
+        "device": _device,
+        "inference_ms": elapsed_ms,
+        "is_simulated": False,
+    }
+
+
 @app.post("/v1/detect/video")
 async def detect_video(
     file: UploadFile = File(...),
