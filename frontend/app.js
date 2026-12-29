@@ -3057,6 +3057,15 @@
     _lrPlayer.timer = setTimeout(goNext, reduced ? 4200 : baseMs);
   }
 
+  const LESSON_VIDEOS = {
+    detectors: "ai-detection.mp4",
+    metadata: "metadata.mp4",
+    impersonation: "impersonation.mp4",
+    accounts: "hardening.mp4",
+    deepfakes: "deepfake-basics.mp4",
+    recovery: "recovery.mp4",
+  };
+
   function initLessonPlayer(lesson) {
     stopLessonPlayer(true);
 
@@ -3065,7 +3074,8 @@
     const stage = $("lr-player-stage");
     const controls = $("lr-player-controls");
     if (vid && stage && controls) {
-      const vidUrl = `/static/assets/videos/${lesson.id}.mp4?v=3`;
+      const file = LESSON_VIDEOS[lesson.id] || `${lesson.id}.mp4`;
+      const vidUrl = `/static/assets/videos/${file}?v=3`;
       vid.pause();
       vid.onerror = () => {
         if (activeLessonId !== lesson.id) return;
