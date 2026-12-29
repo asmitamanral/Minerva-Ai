@@ -115,7 +115,17 @@ code { font-family: var(--font-mono); font-size: 0.82em; background: var(--code-
 .site-header::after { content: ""; display: block; height: 1px; background: linear-gradient(90deg, transparent, var(--primary), var(--magenta), transparent); opacity: 0.55; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 66px; }
 .brand { display: inline-flex; align-items: center; gap: 0.7rem; background: none; border: none; padding: 0.2rem; cursor: pointer; color: var(--heading); font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.16em; }
-.brand:hover .brand-text { text-shadow: -2px 0 var(--primary), 2px 0 var(--magenta); }
+.brand:hover .brand-logo-img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+  display: block;
+}
+
+.brand-text { text-shadow: -2px 0 var(--primary), 2px 0 var(--magenta); }
 .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; clip-path: var(--chamfer-sm); background: linear-gradient(135deg, rgba(0,240,255,0.22), rgba(255,42,157,0.24)); border: 1px solid var(--border-cyan); color: var(--primary); }
 .brand-accent { background: linear-gradient(90deg, var(--primary), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nav-prompt { font-size: 0.7rem; letter-spacing: 0.18em; color: var(--text-subtle); }
