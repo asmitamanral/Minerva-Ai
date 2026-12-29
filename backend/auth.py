@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import os
 import re
 import secrets
 import sqlite3
@@ -21,7 +22,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = Path("/tmp/minervaai_data") if os.getenv("VERCEL") else (BASE_DIR / "data")
 DB_PATH = DATA_DIR / "minervaai_auth.db"
 SESSION_DAYS = 7
 COOKIE_NAME = "minerva_session"

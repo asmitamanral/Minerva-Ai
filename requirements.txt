@@ -1,0 +1,8 @@
+# Lightweight serverless dependencies for Vercel deployment
+# Heavy PyTorch ML models (Smaug, RoBERTa, wav2vec2) run on the Cloud GPU / dedicated worker.
+fastapi>=0.115.0
+python-multipart>=0.0.9
+pillow>=10.4.0
+fpdf2>=2.7.0
+zxing-cpp>=2.2.0
+httpx>=0.27.0
