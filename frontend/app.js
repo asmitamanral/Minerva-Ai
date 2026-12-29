@@ -67,6 +67,9 @@
     } catch {
       showToast("Local browser storage is full or unavailable.");
     }
+    if ((key === STORAGE_INCIDENTS || key === STORAGE_REPORTS) && state.firebaseUser && window.MinervaFirebase?.saveVault) {
+      window.MinervaFirebase.saveVault(state.firebaseUser.uid, state.incidents, state.reports).catch(() => {});
+    }
   }
 
   function getReadinessCount() {
@@ -4471,7 +4474,32 @@
       $("auth-error").hidden = true;
     }
 
+    async function syncFromFirestore(user) {
+      if (!user?.uid || !window.MinervaFirebase?.loadVault) return;
+      try {
+        const cloud = await window.MinervaFirebase.loadVault(user.uid);
+        const byId = (arr) => {
+          const map = new Map();
+          (arr || []).forEach((it) => { if (it?.id || it?.report_id) map.set(it.id || it.report_id, it); });
+          return map;
+        };
+        const incMap = byId([...(cloud.incidents || []), ...state.incidents]);
+        const repMap = byId([...(cloud.reports || []), ...state.reports]);
+        state.incidents = [...incMap.values()];
+        state.reports = [...repMap.values()];
+        try {
+          localStorage.setItem(STORAGE_INCIDENTS, JSON.stringify(state.incidents));
+          localStorage.setItem(STORAGE_REPORTS, JSON.stringify(state.reports));
+        } catch {}
+        await window.MinervaFirebase.saveVault(user.uid, state.incidents, state.reports);
+        updateCounters();
+        renderIncidents();
+        renderHistory();
+      } catch {}
+    }
+
     async function refreshMe() {
+      if (window.MinervaFirebase?.ready) return;
       try {
         const res = await fetch("/api/v1/auth/me", { credentials: "same-origin" });
         const data = await res.json();
@@ -4481,6 +4509,18 @@
       }
       syncHeader();
     }
+
+    function attachFirebase() {
+      if (!window.MinervaFirebase?.onAuthChange) return;
+      window.MinervaFirebase.onAuthChange((user) => {
+        currentUser = user;
+        state.firebaseUser = user;
+        syncHeader();
+        if (user) syncFromFirestore(user);
+      });
+    }
+    if (window.MinervaFirebase?.ready) attachFirebase();
+    else window.addEventListener("minerva:firebase-ready", attachFirebase, { once: true });
 
     openBtn.addEventListener("click", () => {
       $("auth-error").hidden = true;
@@ -4503,15 +4543,23 @@
       const btn = $("auth-submit-btn");
       btn.disabled = true;
       try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "same-origin",
-          body: JSON.stringify(body),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data?.error?.message || "Authentication failed");
-        currentUser = data.user;
+        if (window.MinervaFirebase?.ready) {
+          currentUser = mode === "register"
+            ? await window.MinervaFirebase.register(email, password, display_name)
+            : await window.MinervaFirebase.login(email, password);
+          state.firebaseUser = currentUser;
+          await syncFromFirestore(currentUser);
+        } else {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify(body),
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data?.error?.message || "Authentication failed");
+          currentUser = data.user;
+        }
         $("auth-password").value = "";
         syncHeader();
         backdrop.hidden = true;
@@ -4526,9 +4574,11 @@
 
     $("auth-logout-btn")?.addEventListener("click", async () => {
       try {
-        await fetch("/api/v1/auth/logout", { method: "POST", credentials: "same-origin" });
+        if (window.MinervaFirebase?.ready) await window.MinervaFirebase.logout();
+        else await fetch("/api/v1/auth/logout", { method: "POST", credentials: "same-origin" });
       } catch {}
       currentUser = null;
+      state.firebaseUser = null;
       syncHeader();
       backdrop.hidden = true;
       showToast("Signed out");

@@ -74,11 +74,11 @@ _analysis_semaphore = asyncio.Semaphore(max(1, MAX_CONCURRENT_ANALYSES))
 
 CSP_POLICY = (
     "default-src 'self'; "
-    "script-src 'self'; "
+    "script-src 'self' https://www.gstatic.com; "
     "style-src 'self' https://fonts.googleapis.com; "
     "font-src 'self' https://fonts.gstatic.com; "
     "img-src 'self' blob: data:; "
-    "connect-src 'self'; "
+    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com; "
     "frame-ancestors 'none'; "
     "base-uri 'self'; "
     "object-src 'none'"
