@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MinervaAI — Digital Trust &amp; Identity Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Cyber atmosphere layers -->
+  <div class="bg-void" aria-hidden="true"></div>
+  <canvas id="bg-3d-grid" class="bg-3d-grid" aria-hidden="true"></canvas>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+  <div class="bg-streak streak-1" aria-hidden="true"></div>
+  <div class="bg-streak streak-2" aria-hidden="true"></div>
+  <div class="bg-streak streak-3" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Vertical edge telemetry rails -->
+  <div class="edge-rail rail-left mono" aria-hidden="true">
+    <span>MINERVA // SYS.01</span>
+    <span class="rail-dots" id="rail-hex-left">0x4F2A</span>
+    <span>ZERO.RETENTION</span>
+  </div>
+  <div class="edge-rail rail-right mono" aria-hidden="true">
+    <span>SIGNAL.LOCK.ACTIVE</span>
+    <span class="rail-dots" id="rail-hex-right">PKT.0491</span>
+    <span>CSP.STRICT</span>
+  </div>
+
+  <!-- Chromatic shutter wipe overlay for view transitions -->
+  <div class="view-shutter" id="view-shutter" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="nav-brand" aria-label="MinervaAI Home (double-click for diagnostics)" title="MinervaAI · Double-click for system telemetry">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" stroke="currentColor" stroke-width="1.6" fill="currentColor" fill-opacity="0.18"/>
+          </svg>
+        </span>
+        <span class="brand-text">MINERVA<span class="brand-accent">AI</span></span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <span class="nav-prompt mono" aria-hidden="true">// ENTITY.PROTOCOL.V1 · <span id="hud-clock">00:00:00 UTC</span></span>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill" id="btn-palette" title="Quick Command Palette (Ctrl+K)" aria-label="Open quick command palette">
+          <span class="kbd-hint">[ CTRL+K ]</span>
+        </button>
+        <button type="button" class="icon-pill" id="btn-theme" title="Toggle Night / Paper theme (M)" aria-label="Toggle color theme">
+          <span class="kbd-hint" id="theme-icon">[ CYBER ]</span>
+        </button>
+        <button type="button" class="icon-pill" id="btn-auth" title="Account sign in / profile" aria-label="Account sign in">
+          <span class="kbd-hint" id="auth-pill-text">[ SIGN IN ]</span>
+        </button>
+        <button type="button" class="health-pill" id="health-pill" title="Click for live system diagnostics">
+          <span class="status-dot dot-loading" id="health-dot"></span>
+          <span id="health-text">SYNCING…</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+    <section id="view-landing" class="view active" aria-labelledby="landing-title">
+      <div class="hero">
+        <div class="hero-watermark" aria-hidden="true">MINERVA</div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-ring" aria-hidden="true"></span> [ IDENTITY.DEFENSE.SYSTEM ]</p>
+          <h1 id="landing-title" class="hero-display">
+            Protecting identity in an
+            <span class="selection-frame">
+              <span class="sel-node tl" aria-hidden="true"></span>
+              <span class="sel-node tr" aria-hidden="true"></span>
+              <span class="sel-node bl" aria-hidden="true"></span>
+              <span class="sel-node br" aria-hidden="true"></span>
+              <span class="chrome-text">AI-generated</span>
+            </span>
+            world.
+          </h1>
+          <p class="hero-spec mono">
+            <span>OBJECT: DIGITAL TRUST INTERFACE</span>
+            <span>RETENTION: 0 BYTES / EPHEMERAL</span>
+            <span>STATUS: OPERATIONAL // CALIBRATED</span>
+          </p>
+          <p class="hero-lead">
+            Dissect images for AI-generation signals, visualize uncertainty with forensic precision, and safeguard identity incidents inside a high-contrast liquid-glass workspace.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg btn-glow" id="cta-start-detect">
+              <span class="scramble-target">Launch Detection Lab</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="cta-open-vault">
+              Identity Vault
+            </button>
+          </div>
+          <div class="hero-telemetry">
+            <div class="telemetry-item">
+              <span class="telemetry-val" id="stat-scans">00</span>
+              <span class="telemetry-lbl">LOCAL REPORTS</span>
+            </div>
+            <div class="telemetry-sep" aria-hidden="true"></div>
+            <div class="telemetry-item">
+              <span class="telemetry-val" id="stat-incidents">00</span>
+              <span class="telemetry-lbl">VAULT CASES</span>
+            </div>
+            <div class="telemetry-sep" aria-hidden="true"></div>
+            <div class="telemetry-item">
+              <span class="telemetry-val neon-cyan">ZERO</span>
+              <span class="telemetry-lbl">SERVER STORAGE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Bespoke Identity Portrait + Live Spiraling Protection Overlay -->
+        <div class="entity-stage">
+          <div class="hero-visual cyber-panel" id="hero-portrait-stage" aria-label="Identity portrait surrounded by live spiraling protection rings">
+            <img
+              src="/static/assets/hero-identity.jpg"
+              alt="MinervaAI protected identity portrait surrounded by translucent cyan and magenta spirals"
+              class="hero-portrait-img"
+              id="hero-portrait-img"
+            />
+            <div class="hero-portrait-vignette" aria-hidden="true"></div>
+            <canvas id="trust-canvas" width="600" height="450"></canvas>
+            <div class="canvas-hud">
+              <span class="hud-chip chip-cyan">● IDENTITY SHIELD: ACTIVE</span>
+              <span class="hud-chip chip-magenta hud-mono" id="canvas-coords">SPIRAL // SYNC</span>
+            </div>
+            <div class="float-chip fc-1 mono" aria-hidden="true">ZERO RETENTION</div>
+            <div class="float-chip fc-2 mono" aria-hidden="true">MAGIC-BYTE GATE</div>
+            <div class="float-chip fc-3 mono" aria-hidden="true">CSP // STRICT</div>
+            <div class="canvas-caption dither-trim">
+              <span><strong>MINERVA.CORE</strong> — Helps inform decisions; never guarantees authenticity or replaces legal/platform support.</span>
+            </div>
+          </div>
+
+          <div class="hud-subrow">
+            <div class="hud-subframe">
+              <span class="hud-sublabel mono">ORTHO.LOCK</span>
+              <span class="hud-subval mono neon-cyan">MAGIC BYTES + PIL</span>
+              <div class="matrix-bar" aria-hidden="true"></div>
+            </div>
+            <div class="hud-subframe">
+              <span class="hud-sublabel mono">PERSPECTIVE.VIEW</span>
+              <span class="hud-subval mono neon-magenta">PROBABILISTIC ESTIMATE</span>
+              <div class="matrix-bar matrix-magenta" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fluid Holographic Telemetry Ticker -->
+      <div class="holo-ticker" aria-hidden="true">
+        <div class="holo-ticker-track mono">
+          <span>ZERO.SERVER.RETENTION</span><span class="tk-sep">✦</span>
+          <span>MAGIC.BYTE.VERIFIED</span><span class="tk-sep">///</span>
+          <span>LIQUID.CHROME.HUD</span><span class="tk-sep">✦</span>
+          <span>LOCAL.IDENTITY.VAULT</span><span class="tk-sep">///</span>
+          <span>CSP.STRICT.LOCKED</span><span class="tk-sep">✦</span>
+          <span>PROBABILISTIC.NOT.PROOF</span><span class="tk-sep">///</span>
+          <span>ZERO.SERVER.RETENTION</span><span class="tk-sep">✦</span>
+          <span>MAGIC.BYTE.VERIFIED</span><span class="tk-sep">///</span>
+          <span>LIQUID.CHROME.HUD</span><span class="tk-sep">✦</span>
+          <span>LOCAL.IDENTITY.VAULT</span><span class="tk-sep">///</span>
+          <span>CSP.STRICT.LOCKED</span><span class="tk-sep">✦</span>
+          <span>PROBABILISTIC.NOT.PROOF</span><span class="tk-sep">///</span>
+        </div>
+      </div>
+
+      <!-- Interactive Signal Calibration Explorer -->
+      <section class="section-block" aria-labelledby="explorer-title">
+        <div class="cyber-panel explorer-card spotlight">
+          <div class="explorer-head">
+            <div class="explorer-title-group">
+              <div class="holo-disc-wrap" aria-hidden="true">
+                <div class="holo-disc" id="holo-disc">
+                  <div class="holo-disc-hole"></div>
+                </div>
+              </div>
+              <div>
+                <p class="eyebrow">// SIGNAL CALIBRATION MATRIX</p>
+                <h2 id="explorer-title">How to read a MinervaAI score</h2>
+                <p class="muted">Slide the dial to watch how confidence framing, spectral disc velocity, and uncertainty language react live.</p>
+              </div>
+            </div>
+            <div class="explorer-readout mono" id="explorer-score-badge">0.500</div>
+          </div>
+
+          <div class="explorer-slider-wrap">
+            <input type="range" id="explorer-slider" min="0" max="100" value="50" aria-label="Simulated score value explorer" />
+            <div class="explorer-scale mono">
+              <span>0.00 · LOW SIGNAL</span>
+              <span>0.50 · THRESHOLD</span>
+              <span>1.00 · HIGH SIGNAL</span>
+            </div>
+          </div>
+
+          <div class="explorer-output explorer-output-grid" id="explorer-output">
+            <div>
+              <span class="explorer-tag mono" id="explorer-tag">Borderline / Inconclusive</span>
+              <p id="explorer-desc">At 0.500, the signal sits right on the decision threshold. Treat this as uncertain and check source context, original date, and corroborating media.</p>
+            </div>
+            <canvas id="matrix-canvas" class="matrix-canvas" width="240" height="72" aria-label="Reactive halftone dot-matrix signal visualizer"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="pillars-title">
+        <div class="section-head poster-head">
+          <div>
+            <p class="eyebrow">// 3D TELEMETRY &amp; SYSTEM MODULES</p>
+            <h2 id="pillars-title" class="echo-title" data-echo="UNIFIED DIGITAL TRUST ARCHITECTURE">Unified digital trust architecture</h2>
+          </div>
+          <div class="poster-barcode-wrap" aria-hidden="true">
+            <div class="barcode-bars"></div>
+            <div class="starburst-row mono">✳ ✳ ✳ ✳</div>
+          </div>
+        </div>
+        <div class="hazard-stripe" aria-hidden="true"></div>
+
+        <!-- Unified Purpose-Driven 3D Pillar Cards -->
+        <div class="grid-3 pillars-unified" aria-label="Interactive 3D system modules">
+          <article class="cyber-panel artifact-card pillar-card spotlight clickable-card" data-goto="detect">
+            <div class="artifact-viewport">
+              <canvas id="canvas-3d-torus" class="artifact-canvas" width="320" height="175" aria-label="3D Detection Loop Torus"></canvas>
+              <span class="vp-badge mono" id="card-detect-status">SYNCING…</span>
+            </div>
+            <div class="artifact-body">
+              <div class="artifact-meta mono">
+                <span class="neon-cyan">01 // DETECT</span>
+                <span id="card-detect-limits">5 MB · 20 MP</span>
+              </div>
+              <h3>Continuous Scan Gate</h3>
+              <p>Validates JPEG, PNG, and WEBP by magic bytes before running in-memory analysis with zero server retention.</p>
+              <span class="pillar-cta mono">OPEN DETECTION LAB ↗</span>
+            </div>
+          </article>
+
+          <article class="cyber-panel artifact-card pillar-card spotlight clickable-card" data-goto="history">
+            <div class="artifact-viewport">
+              <canvas id="canvas-3d-helix" class="artifact-canvas" width="320" height="175" aria-label="3D Signal Calibration Helix"></canvas>
+              <span class="vp-badge vp-magenta mono" id="card-history-status">0 REPORTS</span>
+            </div>
+            <div class="artifact-body">
+              <div class="artifact-meta mono">
+                <span class="neon-magenta">02 // UNDERSTAND</span>
+                <span id="card-history-latest">NO SCANS YET</span>
+              </div>
+              <h3>Signal &amp; Context Pair</h3>
+              <p>Balances every numerical score against its limitations, threshold band, and plain-language guidance.</p>
+              <span class="pillar-cta mono">OPEN REPORT ARCHIVE ↗</span>
+            </div>
+          </article>
+
+          <article class="cyber-panel artifact-card pillar-card spotlight clickable-card" data-goto="protect">
+            <div class="artifact-viewport">
+              <canvas id="canvas-3d-octa" class="artifact-canvas" width="320" height="175" aria-label="3D Identity Vault Core"></canvas>
+              <span class="vp-badge vp-violet mono" id="card-vault-status">0/6 READY</span>
+            </div>
+            <div class="artifact-body">
+              <div class="artifact-meta mono">
+                <span class="neon-violet">03 // PROTECT</span>
+                <span id="card-vault-cases">0 CASES</span>
+              </div>
+              <h3>Local Identity Enclave</h3>
+              <p>Logs suspected misuse cases and personal readiness checks privately inside your browser storage.</p>
+              <span class="pillar-cta mono">OPEN IDENTITY VAULT ↗</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="limits-section" aria-labelledby="limits-title">
+        <div class="callout callout-info cyber-panel">
+          <div class="poster-head">
+            <h2 id="limits-title">Responsible AI &amp; technical boundaries</h2>
+            <span class="chevron-flow mono" aria-hidden="true">› › › ›</span>
+          </div>
+          <ul class="clean-list">
+            <li><strong>Targeted image detection:</strong> The starter adapter (<code>abacusai/Smaug-AI-Image-Detector</code>) estimates AI-generated image likelihood. It is not a universal detector for face swaps, video deepfakes, or conventional photo editing.</li>
+            <li><strong>Privacy by architecture:</strong> Uploaded images are never retained on the server. History and Identity Vault entries store metadata only in your browser's local storage.</li>
+            <li><strong>Probabilistic, never proof:</strong> Compression, filters, screenshots, and unfamiliar generators can produce false positives or false negatives.</li>
+          </ul>
+        </div>
+
+        <div class="manifest-strip" aria-label="Technical system manifest">
+          <div class="cyber-panel manifest-cell">
+            <div class="manifest-top mono">
+              <span class="manifest-num">01</span>
+              <span class="pixel-stamp" aria-hidden="true"></span>
+            </div>
+            <span class="manifest-lbl mono">INPUT GATE // VALIDATION</span>
+            <strong class="manifest-val">JPEG · PNG · WEBP</strong>
+            <span class="manifest-sub mono">MAX 5 MB · 20 MP · MAGIC BYTES</span>
+            <div class="seg-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="cyber-panel manifest-cell manifest-magenta">
+            <div class="manifest-top mono">
+              <span class="manifest-num">02</span>
+              <span class="pixel-stamp ps-mag" aria-hidden="true"></span>
+            </div>
+            <span class="manifest-lbl mono">MODEL CONTRACT // SECURITY</span>
+            <strong class="manifest-val">PINNED SHA ADAPTER</strong>
+            <span class="manifest-sub mono">SMAUG NATIVE WRAPPER · HONEST 503</span>
+            <div class="seg-meter sm-mag" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+          </div>
+
+          <div class="cyber-panel manifest-cell manifest-violet">
+            <div class="manifest-top mono">
+              <span class="manifest-num">03</span>
+              <span class="pixel-stamp ps-vio" aria-hidden="true"></span>
+            </div>
+            <span class="manifest-lbl mono">PRIVACY CORE // STORAGE</span>
+            <strong class="manifest-val">0 BYTES RETAINED</strong>
+            <span class="manifest-sub mono">EPHEMERAL RAM · LOCAL VAULT ONLY</span>
+            <div class="seg-meter sm-vio" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Editorial Portrait Diptych (Beyond the Shield) -->
+      <section class="section-block" aria-labelledby="closing-title">
+        <div class="section-head poster-head">
+          <div>
+            <p class="eyebrow">// BEYOND THE SHIELD · HUMAN AGENCY</p>
+            <h2 id="closing-title">Built for clarity, not blind trust</h2>
+          </div>
+          <span class="chevron-flow mono" aria-hidden="true">› › › ›</span>
+        </div>
+
+        <div class="closing-diptych">
+          <article class="cyber-panel closing-card spotlight clickable-card" data-goto="academy">
+            <div class="closing-media">
+              <img src="/static/assets/closing-profile.jpg" alt="Side-profile portrait with cyan and violet prism light beams" loading="lazy" />
+              <div class="closing-fade" aria-hidden="true"></div>
+              <span class="closing-chip mono">01 // ACADEMY</span>
+            </div>
+            <div class="closing-body">
+              <h3>Cyber Awareness Lessons &amp; Verified Reports</h3>
+              <p>Learn how AI detection works, explore verified 2024 FBI IC3, FTC &amp; CERT-In charts, and spot modern impersonation scams.</p>
+              <span class="pillar-cta mono">OPEN CYBER ACADEMY ↗</span>
+            </div>
+          </article>
+
+          <article class="cyber-panel closing-card closing-magenta spotlight clickable-card" data-goto="legal">
+            <div class="closing-media">
+              <img src="/static/assets/closing-refract.jpg" alt="Three-quarter portrait with flowing magenta and cyan liquid-chrome light ribbons" loading="lazy" />
+              <div class="closing-fade" aria-hidden="true"></div>
+              <span class="closing-chip chip-mag mono">02 // LEGAL PLAYBOOK</span>
+            </div>
+            <div class="closing-body">
+              <h3>Legal Steps &amp; Official Reporting Channels</h3>
+              <p>Follow a calm evidence-first action plan, review global legal frameworks, and reach verified cybercrime portals worldwide.</p>
+              <span class="pillar-cta mono neon-magenta">OPEN LEGAL PLAYBOOK ↗</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: DETECTION LAB ==================== -->
+    <section id="view-detect" class="view" aria-labelledby="detect-title" hidden>
+      <div class="page-head">
+        <p class="eyebrow">// AI MEDIA DETECTION LAB</p>
+        <h1 id="detect-title" class="scramble-heading">Analyze an image</h1>
+        <p class="page-lead">
+          Select or drop a JPEG, PNG, or WEBP image (up to <span id="limit-mb">5</span> MB and <span id="limit-mp">20</span> megapixels). Your file is inspected strictly on the server and never stored.
+        </p>
+      </div>
+
+      <div id="model-status-banner" class="callout callout-warn cyber-panel" hidden>
+        <div class="banner-row">
+          <div>
+            <strong id="model-banner-title">Real ML model not installed locally</strong>
+            <p id="model-banner-text"></p>
+          </div>
+        </div>
+        <label class="checkbox-row" id="sim-optin-row" hidden>
+          <input type="checkbox" id="sim-optin-checkbox" />
+          <span>Run in <strong>Simulated Preview mode</strong> to test the scanning &amp; report workflow (clearly labelled as NOT a real model prediction).</span>
+        </label>
+      </div>
+
+      <div class="detect-layout">
+        <div class="cyber-panel upload-card spotlight">
+          <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload an image by clicking or dragging and dropping">
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+            <div id="dropzone-empty" class="dropzone-empty">
+              <div class="upload-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <p class="drop-title">Drop an image into the scanner</p>
+              <p class="drop-sub">or <span class="link-like">select a file from your device</span></p>
+              <p class="drop-formats">JPEG · PNG · WEBP · MAX 5 MB · MAX 20 MP</p>
+            </div>
+            <div id="dropzone-preview" class="dropzone-preview" hidden>
+              <div class="scanner-frame" id="scanner-frame">
+                <img id="preview-image" alt="Selected image preview" />
+                <div class="scan-line" aria-hidden="true"></div>
+                <span class="corner tl" aria-hidden="true"></span>
+                <span class="corner tr" aria-hidden="true"></span>
+                <span class="corner bl" aria-hidden="true"></span>
+                <span class="corner br" aria-hidden="true"></span>
+              </div>
+              <div class="preview-meta">
+                <strong id="preview-filename"></strong>
+                <span id="preview-details"></span>
+                <span class="ready-pill" id="ready-pill">● TARGET READY</span>
+                <button type="button" class="btn btn-text" id="btn-clear-file">Choose a different image</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="upload-error" class="callout callout-error" role="alert" hidden>
+            <strong id="upload-error-title">Unable to analyze image</strong>
+            <p id="upload-error-text"></p>
+          </div>
+
+          <div id="progress-panel" class="progress-panel" hidden aria-live="polite">
+            <div class="progress-header">
+              <span id="progress-label">Validating image…</span>
+              <span id="progress-pct" class="mono">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+            <p class="progress-note">Scanning magic bytes, dimensions, and running detector adapter in an isolated worker thread.</p>
+          </div>
+
+          <div class="upload-actions">
+            <button type="button" class="btn btn-primary btn-lg btn-glow" id="btn-analyze" disabled>
+              Execute Scan
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="btn-multi-signal">
+              Multi-Signal Report
+            </button>
+          </div>
+          <div id="multi-signal-results" class="cyber-panel ml-ext-card" hidden>
+            <div class="card-header-row">
+              <h3>Separate Multi-Signal Summary</h3>
+              <span class="ready-pill mono">● UNBLENDED SIGNALS</span>
+            </div>
+            <div class="hdr-auth-grid mono" id="ms-grid"></div>
+            <p class="muted fin-lead" id="ms-note"></p>
+          </div>
+        </div>
+
+        <aside class="cyber-panel privacy-card spotlight">
+          <h2>Before you submit</h2>
+          <p class="privacy-lead">Zero server retention. Pipeline sequence on <strong>Execute Scan</strong>:</p>
+          <ul class="clean-list">
+            <li><strong>Magic-byte check:</strong> Server validates actual image structure via Pillow, never trusting file extensions alone.</li>
+            <li><strong>Metadata-only history:</strong> Completed report summaries are saved locally in your browser; raw images are never stored.</li>
+            <li><strong>No model training:</strong> Your files are never reused to train models.</li>
+            <li><strong>Honest uncertainty:</strong> Results are probabilistic estimates — never forensic proof.</li>
+          </ul>
+          <div class="mini-spec">
+            <div><span>Endpoint</span><code>POST /api/v1/detect/image</code></div>
+            <div><span>Detector</span><code id="spec-model-name">abacusai/Smaug-AI-Image-Detector</code></div>
+            <div><span>Command</span><code>CTRL+K</code></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Laptop-Safe ML Extension A: Smaug 3x3 Region Sensitivity Heatmap -->
+      <div class="cyber-panel spotlight ml-ext-card">
+        <div class="card-header-row">
+          <div>
+            <p class="eyebrow">// VISUAL EXPLAINABILITY · 0 MB EXTRA DOWNLOAD</p>
+            <h2>Region Sensitivity Heatmap (Smaug Occlusion Map)</h2>
+          </div>
+          <span class="ready-pill mono">● REUSES SMAUG</span>
+        </div>
+        <p class="muted fin-lead">Select an image above, then run a 3×3 occlusion check to visualize which regions most influenced the AI-likelihood score. Takes ~10–20 s on CPU only when you click.</p>
+        <div class="fin-action-row">
+          <button type="button" class="btn btn-secondary" id="btn-run-heatmap">Generate Region Heatmap</button>
+        </div>
+        <p class="error-banner" id="hm-error" hidden></p>
+        <div id="hm-results" class="hm-results" hidden>
+          <div class="grid-2 hm-grid">
+            <div>
+              <span class="hud-sublabel mono">OVERLAY (CYAN = LOW · MAGENTA = HIGH INFLUENCE)</span>
+              <img id="hm-overlay-img" class="hm-img" alt="Smaug region sensitivity overlay" />
+            </div>
+            <div>
+              <span class="hud-sublabel mono">3×3 SCORE DROP MATRIX</span>
+              <div id="hm-matrix" class="hm-matrix mono"></div>
+              <p class="muted" id="hm-meta"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop-Safe ML Extension B: AI-Generated Text / Essay Detector -->
+      <div class="cyber-panel spotlight ml-ext-card">
+        <div class="card-header-row">
+          <div>
+            <p class="eyebrow">// TEXT ANALYSIS · COMPACT ROBERTA (CPU-SAFE)</p>
+            <h2>AI-Generated Text / Essay Detector</h2>
+          </div>
+          <span class="hud-sublabel mono">LAZY-LOADED (~498 MB FIRST USE)</span>
+        </div>
+        <p class="muted fin-lead">Checks English text for patterns similar to older/common language-model outputs (first ~512 tokens, in memory). Probabilistic indicator only — never proof of authorship.</p>
+        <label class="field-label mono" for="txt-det-input">Paste Text / Essay (40+ characters)</label>
+        <textarea id="txt-det-input" class="input fin-textarea" rows="5" maxlength="10000" placeholder="Paste at least a sentence or paragraph (8+ words) to analyze…"></textarea>
+        <div class="fin-action-row">
+          <button type="button" class="btn btn-primary btn-glow" id="btn-run-text-det">Analyze Text</button>
+        </div>
+        <p class="error-banner" id="txt-det-error" hidden></p>
+        <div id="txt-det-results" class="txt-det-results" hidden>
+          <div class="result-topbar">
+            <div>
+              <h3 id="txt-det-label">—</h3>
+              <p class="muted mono" id="txt-det-meta"></p>
+            </div>
+            <div class="fin-score-box mono">
+              <span class="fin-score-num" id="txt-det-score">0%</span>
+              <span class="fin-score-unit">AI SIGNAL</span>
+            </div>
+          </div>
+          <div class="meter-track fin-meter"><div class="meter-fill" id="txt-det-fill"></div></div>
+          <ul class="clean-list" id="txt-det-limits"></ul>
+        </div>
+      </div>
+
+      <!-- Cloud GPU Video Deepfake Scanner (offloaded to user's Colab T4 / Modal GPU) -->
+      <div class="cyber-panel spotlight ml-ext-card">
+        <div class="card-header-row">
+          <div>
+            <p class="eyebrow">// CLOUD GPU OFFLOAD · ZERO LAPTOP STRAIN</p>
+            <h2>Video Deepfake Frame Scanner</h2>
+          </div>
+          <span class="hud-sublabel mono" id="cloud-gpu-badge">CHECKING CLOUD GPU…</span>
+        </div>
+        <p class="muted fin-lead">Upload a short video (MP4/WEBM/MOV, ≤ 50 MB). MinervaAI securely forwards it to your connected Cloud GPU worker, samples frames, and plots per-frame AI-likelihood signals.</p>
+        <label class="field-label mono" for="vid-file-input">Select Video File</label>
+        <input id="vid-file-input" class="input" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" />
+        <div class="fin-action-row">
+          <button type="button" class="btn btn-primary btn-glow" id="btn-run-video-det">Scan Video on Cloud GPU</button>
+        </div>
+        <p class="error-banner" id="vid-det-error" hidden></p>
+        <div id="vid-det-results" class="txt-det-results" hidden>
+          <div class="result-topbar">
+            <div>
+              <h3 id="vid-det-label">—</h3>
+              <p class="muted mono" id="vid-det-meta"></p>
+            </div>
+            <div class="fin-score-box mono">
+              <span class="fin-score-num" id="vid-det-peak">0%</span>
+              <span class="fin-score-unit">PEAK SIGNAL</span>
+            </div>
+          </div>
+          <canvas id="vid-timeline-chart" class="data-chart-canvas fin-canvas" width="640" height="170" aria-label="Per-frame video AI likelihood chart"></canvas>
+          <ul class="clean-list" id="vid-det-limits"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HISTORY ==================== -->
+    <section id="view-history" class="view" aria-labelledby="history-title" hidden>
+      <div class="result-topbar">
+        <div>
+          <p class="eyebrow">// LOCAL REPORT ARCHIVE</p>
+          <h1 id="history-title" class="scramble-heading">Analysis History</h1>
+          <p class="page-lead">Metadata-only summaries stored privately in your browser. Raw uploaded images are never saved.</p>
+        </div>
+        <div class="result-top-actions">
+          <button type="button" class="btn btn-secondary" id="btn-export-history">Export Archive</button>
+          <button type="button" class="btn btn-primary btn-glow" id="btn-history-new">New Scan</button>
+        </div>
+      </div>
+
+      <div class="cyber-panel toolbar-card">
+        <input type="search" id="history-search" class="field-input" placeholder="Search by Report ID, filename, or model…" aria-label="Search report history" />
+        <select id="history-filter" class="field-select" aria-label="Filter report history">
+          <option value="all">All results</option>
+          <option value="ai_generated_estimate">AI-signal estimate</option>
+          <option value="no_strong_ai_signal">No strong AI signal</option>
+          <option value="simulated">Simulated preview</option>
+        </select>
+      </div>
+
+      <!-- Live Local History Score Distribution Chart -->
+      <div class="cyber-panel chart-panel spotlight" aria-label="Local report score distribution">
+        <div class="poster-head">
+          <div>
+            <p class="eyebrow">// ARCHIVE TELEMETRY</p>
+            <h3>Score Distribution Across Saved Reports</h3>
+          </div>
+          <span class="mono neon-cyan" id="history-avg-label">AVG: —</span>
+        </div>
+        <canvas id="history-chart" class="data-chart-canvas" width="900" height="160"></canvas>
+      </div>
+
+      <div id="history-list" class="record-list"></div>
+      <div id="history-empty" class="cyber-panel empty-state">
+        <h3>No reports saved yet</h3>
+        <p class="muted">Run an image scan in the Detection Lab and its metadata summary will appear here automatically.</p>
+        <button type="button" class="btn btn-primary" id="btn-empty-scan">Open Detection Lab</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: IDENTITY VAULT ==================== -->
+    <section id="view-protect" class="view" aria-labelledby="protect-title" hidden>
+      <div class="result-topbar">
+        <div>
+          <p class="eyebrow">// IDENTITY PROTECTION CENTRE</p>
+          <h1 id="protect-title" class="scramble-heading">Identity Vault</h1>
+          <p class="page-lead">Document suspected impersonation, fake accounts, or misused media locally. Keep URLs, notes, and status updates organized in one private place.</p>
+        </div>
+        <div class="result-top-actions">
+          <button type="button" class="btn btn-primary btn-glow" id="btn-new-incident">+ Log Incident</button>
+        </div>
+      </div>
+
+      <div class="callout callout-info cyber-panel">
+        <strong>Privacy guarantee:</strong> Incident records stay inside your browser's local storage. MinervaAI does not upload your records, build a face-search database, or replace legal advice / law enforcement / platform reporting.
+      </div>
+
+      <!-- Platform Takedown & Report Draft Generator -->
+      <section class="cyber-panel takedown-card spotlight" aria-labelledby="takedown-title">
+        <div class="poster-head">
+          <div>
+            <p class="eyebrow">// RESPONSE ASSISTANT</p>
+            <h2 id="takedown-title">Platform Takedown Draft Generator</h2>
+            <p class="muted">Create a calm, structured impersonation or media-misuse report draft to copy directly into official platform reporting forms.</p>
+          </div>
+        </div>
+        <div class="form-grid takedown-grid">
+          <label class="field">
+            <span>Platform</span>
+            <select id="td-platform" class="field-select">
+              <option value="Instagram">Instagram</option>
+              <option value="X (Twitter)">X (Twitter)</option>
+              <option value="YouTube">YouTube</option>
+              <option value="LinkedIn">LinkedIn</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Google Search">Google Search</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Issue Type</span>
+            <select id="td-type" class="field-select">
+              <option value="Impersonation / Fake Account">Impersonation / Fake Account</option>
+              <option value="Unauthorized Personal Media">Unauthorized Personal Media</option>
+              <option value="Suspected AI-Generated Depiction">Suspected AI-Generated Depiction</option>
+              <option value="Brand / Organization Impersonation">Brand / Organization Impersonation</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Offending Profile / URL</span>
+            <input type="text" id="td-url" class="field-input" maxlength="240" placeholder="https://… or @handle" />
+          </label>
+          <label class="field">
+            <span>Evidence Hash / Report ID (optional)</span>
+            <input type="text" id="td-ref" class="field-input" maxlength="120" placeholder="MNV-XXXX or SHA-256 prefix" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary btn-glow" id="btn-gen-draft">Generate Report Draft</button>
+          <button type="button" class="btn btn-secondary" id="btn-copy-draft" hidden>Copy Draft</button>
+        </div>
+        <textarea id="td-output" class="field-input field-textarea mono" rows="7" readonly hidden aria-label="Generated takedown draft"></textarea>
+      </section>
+
+      <section class="cyber-panel readiness-card spotlight" aria-labelledby="readiness-title">
+        <div class="poster-head">
+          <div>
+            <p class="eyebrow">// SELF-MANAGED READINESS</p>
+            <h2 id="readiness-title">Identity Protection Checklist</h2>
+            <p class="muted">Track the areas you have personally reviewed and secured. Stored locally only — no automatic external monitoring.</p>
+          </div>
+          <div class="readiness-score-wrap">
+            <span class="readiness-pct mono" id="readiness-pct">0/6</span>
+            <span class="hud-sublabel mono">REVIEWED</span>
+          </div>
+        </div>
+        <div class="readiness-grid" id="readiness-grid"></div>
+      </section>
+
+      <form id="incident-form" class="cyber-panel incident-form" hidden>
+        <h2 id="incident-form-title">Log a new identity incident</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>Incident title *</span>
+            <input type="text" id="inc-title" class="field-input" required maxlength="120" placeholder="e.g., Fake Instagram account using my headshot" />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="inc-category" class="field-select">
+              <option value="Impersonation">Impersonation / Fake account</option>
+              <option value="Financial Scam / Phishing">Financial Scam / Phishing</option>
+              <option value="Misused Media">Misused personal media</option>
+              <option value="Suspected AI Image">Suspected AI-generated image</option>
+              <option value="Brand Abuse">Brand / organization misuse</option>
+              <option value="Other">Other concern</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select id="inc-status" class="field-select">
+              <option value="Open">Open — Gathering context</option>
+              <option value="Reported">Reported to platform</option>
+              <option value="Monitoring">Monitoring</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Reference URL (optional)</span>
+            <input type="url" id="inc-url" class="field-input" maxlength="300" placeholder="https://…" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Notes &amp; actions taken</span>
+          <textarea id="inc-notes" class="field-input field-textarea" rows="3" maxlength="1000"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-incident">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-glow">Save Incident Locally</button>
+        </div>
+      </form>
+
+      <div id="incident-list" class="record-list"></div>
+      <div id="incident-empty" class="cyber-panel empty-state">
+        <h3>Your Identity Vault is clear</h3>
+        <p class="muted">No incidents logged on this device. Use <strong>+ Log Incident</strong> anytime you need to track a suspected misuse case privately.</p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: SETTINGS ==================== -->
+    <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+      <div class="page-head">
+        <p class="eyebrow">// PREFERENCES &amp; PRIVACY CONTROLS</p>
+        <h1 id="settings-title" class="scramble-heading">Settings</h1>
+        <p class="page-lead">Manage your workspace polarity, inspect local storage usage, and export or wipe your data anytime.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="cyber-panel spotlight">
+          <h2>Surface Polarity</h2>
+          <p class="muted">Switch between Cyber Obsidian (high-contrast neon void) and Architectural Paper (ivory monochrome).</p>
+          <div class="settings-row">
+            <span>Active polarity</span>
+            <button type="button" class="btn btn-secondary" id="btn-settings-theme">Toggle [ M ]</button>
+          </div>
+        </div>
+        <div class="cyber-panel spotlight">
+          <h2>Local Data &amp; Privacy</h2>
+          <p class="muted">All report history and Identity Vault entries stay exclusively inside this browser.</p>
+          <div class="settings-row"><span>Saved report metadata</span><strong class="mono" id="set-report-count">0</strong></div>
+          <div class="settings-row"><span>Saved incident records</span><strong class="mono" id="set-incident-count">0</strong></div>
+          <div class="settings-actions">
+            <button type="button" class="btn btn-secondary" id="btn-export-all">Export All Data (JSON)</button>
+            <button type="button" class="btn btn-danger" id="btn-wipe-data">Delete All Local Data</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: FORENSICS LAB ==================== -->
+    <section id="view-forensics" class="view" aria-labelledby="forensics-title" hidden>
+      <div class="result-topbar">
+        <div>
+          <p class="eyebrow">// FORENSICS &amp; PRIVACY LAB</p>
+          <h1 id="forensics-title" class="scramble-heading">Forensics Lab</h1>
+          <p class="page-lead">Real, zero-ML-download image operations executed strictly in memory: <strong>Metadata &amp; SHA-256 inspection</strong>, <strong>ELA compression heatmap</strong>, and <strong>EXIF privacy scrubbing</strong>.</p>
+        </div>
+      </div>
+
+      <div class="cyber-panel forensics-upload spotlight">
+        <div class="forensics-picker-row">
+          <div>
+            <strong id="fx-filename">No image selected</strong>
+            <p class="muted" id="fx-filemeta">Select a JPEG, PNG, or WEBP image (max 5 MB, 20 MP) to unlock all three operations.</p>
+          </div>
+          <div class="forensics-btns">
+            <input type="file" id="fx-file-input" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden />
+            <button type="button" class="btn btn-secondary" id="fx-btn-choose">Choose Image</button>
+            <button type="button" class="btn btn-primary btn-glow" id="fx-btn-inspect" disabled>Inspect &amp; Hash</button>
+            <button type="button" class="btn btn-secondary" id="fx-btn-ela" disabled>Run ELA Heatmap</button>
+            <button type="button" class="btn btn-secondary" id="fx-btn-scrub" disabled>Scrub &amp; Download</button>
+          </div>
+        </div>
+        <div id="fx-error" class="callout callout-error" role="alert" hidden>
+          <strong id="fx-error-title">Operation failed</strong>
+          <p id="fx-error-text"></p>
+        </div>
+      </div>
+
+      <!-- Operation 1: Hashes & Metadata Output -->
+      <div id="fx-inspect-result" class="cyber-panel fx-section spotlight" hidden>
+        <div class="poster-head">
+          <div>
+            <p class="eyebrow">// OPERATION 01 · INTEGRITY &amp; METADATA</p>
+            <h2>Cryptographic Hashes &amp; EXIF Tags</h2>
+          </div>
+          <div class="result-top-actions">
+            <button type="button" class="btn btn-secondary" id="fx-copy-sha">Copy SHA-256</button>
+            <button type="button" class="btn btn-secondary" id="fx-attach-vault">Attach to Vault</button>
+          </div>
+        </div>
+
+        <div class="hash-grid mono">
+          <div class="hash-box"><span>SHA-256</span><code id="fx-sha256">—</code></div>
+          <div class="hash-box"><span>MD5</span><code id="fx-md5">—</code></div>
+        </div>
+
+        <div id="fx-gps-warning" class="callout callout-warn" hidden>
+          <strong>Privacy Alert:</strong> GPS location tags were detected in this image (redacted above). Use <strong>Scrub &amp; Download</strong> to strip them before sharing online.
+        </div>
+
+        <div class="meta-grid fx-file-grid" id="fx-file-grid"></div>
+        <div id="fx-hints-wrap" class="fx-hints" hidden>
+          <span class="mono muted">Embedded software/AI keyword clues:</span>
+          <div id="fx-hints-list" class="hint-chips"></div>
+        </div>
+
+        <div class="fx-table-wrap">
+          <table class="fx-table mono">
+            <thead><tr><th>Tag</th><th>Value</th></tr></thead>
+            <tbody id="fx-meta-tbody"></tbody>
+          </table>
+        </div>
+        <p class="muted fx-note" id="fx-disclaimer"></p>
+      </div>
+
+      <!-- Operation 2: Real ELA Heatmap + Split Curtain Slider -->
+      <div id="fx-ela-result" class="cyber-panel fx-section spotlight" hidden>
+        <div class="poster-head">
+          <div>
+            <p class="eyebrow">// OPERATION 02 · ERROR LEVEL ANALYSIS</p>
+            <h2>Original vs. ELA Difference Curtain</h2>
+          </div>
+          <div class="ela-controls mono">
+            <label>JPEG Q: <strong id="fx-ela-q-label">90</strong>
+              <input type="range" id="fx-ela-q" min="60" max="98" value="90" />
+            </label>
+          </div>
+        </div>
+
+        <div class="curtain-stage" id="curtain-stage">
+          <img id="fx-ela-img" alt="ELA difference heatmap" class="curtain-base" />
+          <div class="curtain-top-wrap" id="curtain-top-wrap">
+            <img id="fx-orig-img" alt="Original uploaded image" class="curtain-top" />
+          </div>
+          <div class="curtain-divider" id="curtain-divider"></div>
+          <span class="curtain-label cl-left mono">ORIGINAL</span>
+          <span class="curtain-label cl-right mono">ELA ×<span id="fx-ela-scale">15</span></span>
+        </div>
+        <input type="range" id="curtain-slider" min="0" max="100" value="50" class="curtain-range" aria-label="Slide to compare Original vs ELA heatmap" />
+
+        <div class="meta-grid fx-file-grid" id="fx-ela-stats"></div>
+        <p class="muted fx-note" id="fx-ela-note"></p>
+      </div>
+
+      <!-- Operation 03: Side-by-Side Multi-Image Comparison (Local Browser) -->
+      <div class="cyber-panel spotlight cmp-panel">
+        <div class="poster-head">
+          <div>
+            <p class="eyebrow">// OPERATION 03 · MULTI-IMAGE COMPARISON</p>
+            <h2>Side-by-Side Image &amp; Hash Compare</h2>
+          </div>
+          <span class="ready-pill mono">● ON-DEVICE SHA-256</span>
+        </div>
+        <p class="muted fin-lead">Compare an original photo against a suspect/edited copy side by side. Computes SHA-256 fingerprints, dimensions, and byte deltas locally in your browser without uploading either file.</p>
+        <div class="grid-2 cmp-grid">
+          <div class="cmp-slot">
+            <label class="field-label mono" for="cmp-file-a">Image A (Original / Reference)</label>
+            <input id="cmp-file-a" class="input" type="file" accept="image/*" />
+            <img id="cmp-img-a" class="cmp-preview" alt="Comparison Image A preview" hidden />
+            <div class="cmp-meta mono" id="cmp-meta-a">No file selected</div>
+          </div>
+          <div class="cmp-slot">
+            <label class="field-label mono" for="cmp-file-b">Image B (Suspect / Copy)</label>
+            <input id="cmp-file-b" class="input" type="file" accept="image/*" />
+            <img id="cmp-img-b" class="cmp-preview" alt="Comparison Image B preview" hidden />
+            <div class="cmp-meta mono" id="cmp-meta-b">No file selected</div>
+          </div>
+        </div>
+        <div class="cmp-verdict mono" id="cmp-verdict" hidden></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: CYBER AWARENESS ACADEMY ==================== -->
+    <section id="view-academy" class="view" aria-labelledby="academy-title" hidden>
+      <div class="edu-hero cyber-panel">
+        <img src="/static/assets/closing-profile.jpg" alt="Editorial side-profile portrait with prism beams" class="edu-hero-img" />
+        <div class="edu-hero-fade" aria-hidden="true"></div>
+        <div class="edu-hero-copy">
+          <p class="eyebrow">// 01 · CYBER AWARENESS ACADEMY</p>
+          <h1 id="academy-title" class="scramble-heading">Verified Intelligence &amp; Lessons</h1>
+          <p class="page-lead">Practical cyber-hygiene guides paired with verified 2024 public reports from the <strong>FBI IC3</strong>, <strong>FTC</strong>, and <strong>CERT-In</strong>.</p>
+          <div class="edu-progress-pill mono">LESSONS COMPLETED: <strong id="academy-progress">0/4</strong></div>
+        </div>
+      </div>
+
+      <!-- Verified 2024 Global Statistics KPIs -->
+      <div class="stats-quad">
+        <div class="cyber-panel stat-tile">
+          <span class="stat-k mono">FBI IC3 · 2024</span>
+          <strong class="stat-big neon-cyan">$16.6B</strong>
+          <span class="stat-desc">Total reported internet crime losses (+33% YoY, 859,532 complaints)</span>
+        </div>
+        <div class="cyber-panel stat-tile">
+          <span class="stat-k mono">FTC · 2024</span>
+          <strong class="stat-big neon-magenta">$12.5B</strong>
+          <span class="stat-desc">Consumer fraud losses reported (+25% YoY; 38% lost money vs 27% in 2023)</span>
+        </div>
+        <div class="cyber-panel stat-tile">
+          <span class="stat-k mono">FTC IMPOSTER · 2024</span>
+          <strong class="stat-big neon-violet">$2.95B</strong>
+          <span class="stat-desc">Most-reported scam category (845,000+ reports; gov impersonation $789M)</span>
+        </div>
+        <div class="cyber-panel stat-tile">
+          <span class="stat-k mono">CERT-IN · 2024</span>
+          <strong class="stat-big neon-cyan">2.04M+</strong>
+          <span class="stat-desc">20,41,360 cybersecurity incidents tracked in India (highest recorded)</span>
+        </div>
+      </div>
+
+      <!-- Verified Public Reports Interactive Charts -->
+      <div class="grid-2 edu-charts-grid">
+        <div class="cyber-panel chart-panel spotlight">
+          <p class="eyebrow">// SOURCE: FBI IC3 2024 REPORT</p>
+          <h3>Top Costliest Cybercrime Categories (USD Billions)</h3>
+          <canvas id="chart-fbi-2024" class="data-chart-canvas edu-canvas" width="520" height="200" aria-label="FBI IC3 2024 losses by category"></canvas>
+          <p class="fx-note muted">Source: FBI Internet Crime Complaint Center (IC3) 2024 Internet Crime Report. <a href="https://www.ic3.gov/" target="_blank" rel="noopener noreferrer" class="ext-link">ic3.gov ↗</a></p>
+        </div>
+
+        <div class="cyber-panel chart-panel spotlight">
+          <p class="eyebrow">// SOURCE: FTC DATA BOOK 2024</p>
+          <h3>% of Fraud Reporters Experiencing Financial Loss</h3>
+          <canvas id="chart-ftc-2024" class="data-chart-canvas edu-canvas" width="520" height="200" aria-label="FTC 2023 vs 2024 loss rate and top categories"></canvas>
+          <p class="fx-note muted">Source: FTC Consumer Sentinel Network Data Book 2024. <a href="https://www.ftc.gov/" target="_blank" rel="noopener noreferrer" class="ext-link">ftc.gov ↗</a></p>
+        </div>
+      </div>
+
+      <!-- Elaborated Interactive Cyber Awareness Lessons -->
+      <div class="section-head edu-lessons-head">
+        <p class="eyebrow">// SELF-PACED LESSONS</p>
+        <h2>Core Digital Defense Modules</h2>
+      </div>
+      <div class="lessons-grid" id="academy-lessons"></div>
+
+      <div class="edu-footer-cta">
+        <button type="button" class="btn btn-secondary" data-goto-inline="landing">← Back to Overview</button>
+        <button type="button" class="btn btn-primary btn-glow" data-goto-inline="legal">Open Legal Playbook ↗</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 10: DEEP-DIVE LESSON READER ==================== -->
+    <section id="view-lesson" class="view" aria-labelledby="lesson-reader-title" hidden>
+      <div class="result-topbar">
+        <div>
+          <p class="eyebrow" id="lr-eyebrow">// LESSON MODULE</p>
+          <h1 id="lesson-reader-title" class="scramble-heading">Lesson Title</h1>
+          <p class="page-lead" id="lr-subtitle"></p>
+        </div>
+        <div class="result-top-actions">
+          <button type="button" class="btn btn-secondary" id="lr-back">← All Lessons</button>
+          <button type="button" class="btn btn-primary btn-glow" id="lr-toggle-done">Mark Complete</button>
+        </div>
+      </div>
+
+      <div class="lr-meta-bar mono">
+        <span id="lr-readtime">~4 MIN READ</span>
+        <span id="lr-level">INTERMEDIATE</span>
+        <span id="lr-status-pill" class="hud-sublabel">INCOMPLETE</span>
+      </div>
+
+      <!-- Interactive Narrated Briefing Player (Portrait + Subtitles + Optional Voice) -->
+      <div class="cyber-panel lr-player spotlight" id="lr-player" aria-label="Interactive narrated lesson briefing">
+        <div class="lr-player-stage">
+          <img id="lr-player-img" src="/static/assets/hero-identity.jpg" alt="Lesson presenter portrait" class="lr-player-img" />
+          <div class="lr-player-fade" aria-hidden="true"></div>
+          <div class="lr-player-hud mono">
+            <span class="hud-chip chip-cyan" id="lr-player-badge">● BRIEFING READY</span>
+            <span class="hud-chip chip-magenta" id="lr-player-scene">SCENE 01 / 04</span>
+          </div>
+          <div class="lr-wave" id="lr-wave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="lr-captions" id="lr-captions">Press Play to start the guided briefing for this module.</div>
+        </div>
+        <div class="lr-player-controls">
+          <button type="button" class="btn btn-primary btn-glow" id="lr-play-btn">▶ Play Briefing</button>
+          <button type="button" class="btn btn-secondary" id="lr-restart-btn">↺ Restart</button>
+          <button type="button" class="btn btn-secondary" id="lr-voice-btn">Voice: OFF</button>
+          <div class="lr-player-track"><div class="lr-player-fill" id="lr-player-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="cyber-panel lr-stat-banner spotlight">
+        <div class="lr-stat-text">
+          <span class="eyebrow" id="lr-stat-source">// VERIFIED STATISTIC</span>
+          <strong class="lr-stat-big neon-cyan" id="lr-stat-value">—</strong>
+          <p class="muted" id="lr-stat-caption"></p>
+        </div>
+        <canvas id="lr-chart" class="data-chart-canvas lr-canvas" width="440" height="155" aria-label="Lesson statistics chart"></canvas>
+      </div>
+
+      <div id="lr-sections" class="lr-sections"></div>
+
+      <div class="cyber-panel lr-quiz-card spotlight" id="lr-quiz-card">
+        <p class="eyebrow">// QUICK SELF-CHECK</p>
+        <h2 id="lr-quiz-q">Question</h2>
+        <div class="lr-quiz-opts" id="lr-quiz-opts"></div>
+        <p class="lr-quiz-feedback" id="lr-quiz-feedback" hidden></p>
+      </div>
+
+      <div class="cyber-panel lr-sources-card">
+        <p class="eyebrow">// VERIFIED REFERENCES &amp; TOOLS</p>
+        <ul class="clean-list" id="lr-sources"></ul>
+      </div>
+
+      <div class="edu-footer-cta">
+        <button type="button" class="btn btn-secondary" id="lr-prev-btn">← Previous Lesson</button>
+        <button type="button" class="btn btn-primary btn-glow" id="lr-next-btn">Next Lesson →</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 9: FINANCIAL SAFETY CENTRE ==================== -->
+    <section id="view-financial" class="view" aria-labelledby="financial-title" hidden>
+      <div class="edu-hero cyber-panel">
+        <img src="/static/assets/hero-identity.jpg" alt="Editorial portrait representing financial digital trust" class="edu-hero-img" />
+        <div class="edu-hero-fade" aria-hidden="true"></div>
+        <div class="edu-hero-copy">
+          <p class="eyebrow">// 07 · FINANCIAL SAFETY CENTRE</p>
+          <h1 id="financial-title" class="scramble-heading">Financial Fraud Protection</h1>
+          <p class="page-lead">Analyze suspicious messages, job offers, and payment links using private, zero-retention heuristics. Designed to surface risk indicators — never to accuse or claim definitive proof.</p>
+          <div class="edu-stats-strip mono">
+            <span class="ready-pill">● ZERO NETWORK</span>
+            <span class="hud-sublabel">NO OUTBOUND URL FETCHES</span>
+            <span class="hud-sublabel">IN-MEMORY ONLY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="fin-tabs" role="tablist" aria-label="Financial safety tools">
+        <button type="button" class="fin-tab active" data-fin-tab="message" role="tab" aria-selected="true">01 // Phishing &amp; Message</button>
+        <button type="button" class="fin-tab" data-fin-tab="url" role="tab" aria-selected="false">02 // URL Checker</button>
+        <button type="button" class="fin-tab" data-fin-tab="tx" role="tab" aria-selected="false">03 // Transaction Risk</button>
+        <button type="button" class="fin-tab" data-fin-tab="voice" role="tab" aria-selected="false">04 // Voice Scam Lab</button>
+        <button type="button" class="fin-tab" data-fin-tab="patterns" role="tab" aria-selected="false">05 // Scam Intelligence</button>
+        <button type="button" class="fin-tab" data-fin-tab="headers" role="tab" aria-selected="false">06 // Email Headers</button>
+        <button type="button" class="fin-tab" data-fin-tab="qr" role="tab" aria-selected="false">07 // QR Safe Decode</button>
+      </div>
+
+      <!-- Tab 1: Message Analyzer -->
+      <div class="fin-panel" id="fin-panel-message">
+        <div class="grid-2 fin-grid">
+          <div class="cyber-panel spotlight">
+            <div class="card-header-row">
+              <h3>Inspect Suspicious Message</h3>
+              <span class="hud-sublabel mono">TEXT HEURISTICS</span>
+            </div>
+            <p class="muted fin-lead">Paste an SMS, email, DM, payment request, or job offer. MinervaAI checks urgency, credential requests, payment hooks, impersonation cues, and embedded URLs in memory.</p>
+
+            <label class="field-label mono" for="fin-msg-context">Context</label>
+            <select id="fin-msg-context" class="input">
+              <option value="general">General / Unsure</option>
+              <option value="bank">Bank / Account Alert</option>
+              <option value="payment">Payment / UPI / Invoice Request</option>
+              <option value="impersonation">Government / Support Impersonation</option>
+              <option value="job_offer">Job Offer / Remote Task</option>
+            </select>
+
+            <label class="field-label mono" for="fin-msg-sender">Claimed Sender (optional)</label>
+            <input id="fin-msg-sender" class="input" type="text" maxlength="256" placeholder="e.g. +1-555-0199 or support@example.com" />
+
+            <label class="field-label mono" for="fin-msg-text">Received Message</label>
+            <textarea id="fin-msg-text" class="input fin-textarea" rows="6" maxlength="8000" placeholder="Paste the suspicious message here…"></textarea>
+
+            <div class="fin-samples">
+              <span class="hud-sublabel mono">TRY SAMPLE:</span>
+              <button type="button" class="btn-chip" data-fin-sample="bank">Bank Alert</button>
+              <button type="button" class="btn-chip" data-fin-sample="payment">Fake Payment</button>
+              <button type="button" class="btn-chip" data-fin-sample="job">Job Scam</button>
+              <button type="button" class="btn-chip" data-fin-sample="urgent_benign">Benign Urgent</button>
+            </div>
+
+            <div class="fin-action-row">
+              <button type="button" class="btn btn-primary btn-glow" id="fin-analyze-msg-btn">Analyze Message</button>
+              <button type="button" class="btn btn-secondary" id="fin-clear-msg-btn">Clear</button>
+            </div>
+            <p class="error-banner" id="fin-msg-error" hidden></p>
+          </div>
+
+          <div class="cyber-panel spotlight">
+            <div class="card-header-row">
+              <h3>Illustrative Workflow</h3>
+              <span class="hud-sublabel mono">NON-PROOF SEMANTICS</span>
+            </div>
+            <div class="fin-example-box">
+              <span class="eyebrow mono">// EXAMPLE INPUT</span>
+              <p class="fin-quote">"Your bank account requires immediate verification. Contact our support team to avoid account restrictions."</p>
+              <ul class="clean-list">
+                <li><strong>Urgent language detected</strong> — paired with threat of account restriction.</li>
+                <li><strong>Sender identity not verified</strong> — cannot be proven from message text alone.</li>
+                <li><strong>Potential impersonation indicators</strong> — recommends independent callback.</li>
+              </ul>
+              <div class="callout callout-warn fin-note">
+                <strong>Important:</strong> MinervaAI never claims a message is fraudulent merely because it uses urgent language. Always verify using independently confirmed contact details.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Phishing URL Checker -->
+      <div class="fin-panel" id="fin-panel-url" hidden>
+        <div class="cyber-panel spotlight">
+          <div class="card-header-row">
+            <h3>Static Phishing URL Risk Assessment</h3>
+            <span class="ready-pill mono">● NEVER FETCHES URL</span>
+          </div>
+          <p class="muted fin-lead">Checks protocol, raw IP hosts, punycode (`xn--`), `@` authority tricks, URL shorteners, suspicious TLDs, subdomain chains, and hyphenated brand lookalikes — strictly offline using static string analysis.</p>
+          <label class="field-label mono" for="fin-url-input">Suspicious URL</label>
+          <div class="fin-url-row">
+            <input id="fin-url-input" class="input mono" type="text" maxlength="2048" placeholder="https://example.com/login" />
+            <button type="button" class="btn btn-primary btn-glow" id="fin-analyze-url-btn">Inspect URL</button>
+          </div>
+          <div class="fin-samples">
+            <span class="hud-sublabel mono">TRY SAMPLE:</span>
+            <button type="button" class="btn-chip" data-fin-url-sample="http://secure-paypal-kyc.xyz/login?verify=1">Lookalike Phishing Link</button>
+            <button type="button" class="btn-chip" data-fin-url-sample="https://www.ftc.gov/scams">Official .gov Link</button>
+          </div>
+          <p class="error-banner" id="fin-url-error" hidden></p>
+        </div>
+      </div>
+
+      <!-- Tab 3: Transaction Risk Awareness (Pre-Payment Check) -->
+      <div class="fin-panel" id="fin-panel-tx" hidden>
+        <div class="grid-2 fin-grid">
+          <div class="cyber-panel spotlight">
+            <div class="card-header-row">
+              <h3>Pre-Payment Risk Awareness</h3>
+              <span class="hud-sublabel mono">SELF-ASSESSMENT</span>
+            </div>
+            <p class="muted fin-lead">Pause before sending money. Check the characteristics of a payment request below. Actual live transaction monitoring would require authorized bank/financial integrations.</p>
+
+            <label class="field-label mono" for="tx-method">Payment Method Requested</label>
+            <select id="tx-method" class="input">
+              <option value="card">Credit / Debit Card (official checkout)</option>
+              <option value="bank_verified">Bank Transfer (known verified payee)</option>
+              <option value="upi_collect">UPI Collect / QR to "Receive" Refund</option>
+              <option value="wire">Wire Transfer / Urgent Invoice Change</option>
+              <option value="gift_card">Gift Card / Voucher Code</option>
+              <option value="crypto">Crypto / Wallet Transfer</option>
+            </select>
+
+            <div class="tx-checks">
+              <label class="tx-check"><input type="checkbox" id="tx-urgent" /><span>They demand payment urgently or threaten account/legal consequences</span></label>
+              <label class="tx-check"><input type="checkbox" id="tx-secret" /><span>They ask you to keep the payment secret from family, staff, or your bank</span></label>
+              <label class="tx-check"><input type="checkbox" id="tx-unverified" /><span>You have NOT verified the request on a known independent phone number or app</span></label>
+              <label class="tx-check"><input type="checkbox" id="tx-changed" /><span>Bank details, wallet address, or beneficiary suddenly changed</span></label>
+              <label class="tx-check"><input type="checkbox" id="tx-fee" /><span>It is an upfront fee to unlock a refund, job, prize, loan, or parcel</span></label>
+            </div>
+
+            <div class="fin-action-row">
+              <button type="button" class="btn btn-primary btn-glow" id="tx-eval-btn">Evaluate Payment Request</button>
+              <button type="button" class="btn btn-secondary" id="tx-reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="cyber-panel spotlight">
+            <div class="card-header-row">
+              <h3>Before-You-Pay Assessment</h3>
+              <span class="mono" id="tx-score-badge">0 / 100</span>
+            </div>
+            <div class="meter-track fin-meter"><div class="meter-fill" id="tx-meter-fill"></div></div>
+            <h2 id="tx-verdict">Select details to evaluate</h2>
+            <ul class="clean-list" id="tx-notes">
+              <li>MinervaAI does <strong>not</strong> connect to your bank or block transactions automatically.</li>
+              <li>Use this checklist as a calm 30-second pause before approving irreversible transfers.</li>
+            </ul>
+            <div class="callout callout-warn fin-note">
+              <strong>Integration boundary:</strong> Automated real-time transaction monitoring requires explicit, authorized financial-institution API integrations and regulatory compliance.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: AI Voice Scam Awareness Lab -->
+      <div class="fin-panel" id="fin-panel-voice" hidden>
+        <div class="grid-2 fin-grid">
+          <div class="cyber-panel spotlight">
+            <div class="card-header-row">
+              <h3>Local Audio &amp; Voice Scam Lab</h3>
+              <span class="ready-pill mono">● ON-DEVICE ONLY</span>
+            </div>
+            <p class="muted fin-lead">Inspect a suspicious voice note privately in your browser (never uploaded). View waveform, duration, sample rate, and silence/energy statistics alongside voice-clone verification steps.</p>
+
+            <label class="field-label mono" for="voice-file-input">Select Audio File (MP3, WAV, M4A, OGG)</label>
+            <input id="voice-file-input" class="input" type="file" accept="audio/*" />
+
+            <canvas id="voice-wave-canvas" class="data-chart-canvas voice-canvas" width="520" height="140" aria-label="Local audio waveform preview"></canvas>
+            <div class="voice-stats mono" id="voice-stats">No audio loaded yet — select a clip to inspect locally.</div>
+            <div class="fin-action-row">
+              <button type="button" class="btn btn-primary btn-glow" id="voice-ml-btn">Run ML Voice Check (first 15 s)</button>
+            </div>
+            <div id="voice-ml-results" class="txt-det-results" hidden>
+              <div class="result-topbar">
+                <div>
+                  <h3 id="voice-ml-label">—</h3>
+                  <p class="muted mono" id="voice-ml-meta"></p>
+                </div>
+                <div class="fin-score-box mono">
+                  <span class="fin-score-num" id="voice-ml-score">0%</span>
+                  <span class="fin-score-unit">SYNTHETIC</span>
+                </div>
+              </div>
+              <div class="meter-track fin-meter"><div class="meter-fill" id="voice-ml-fill"></div></div>
+              <ul class="clean-list" id="voice-ml-limits"></ul>
+            </div>
+            <p class="error-banner" id="voice-error" hidden></p>
+
+            <div class="callout callout-warn fin-note">
+              <strong>Honest Model Boundary:</strong> The ML voice classifier (<code>MelodyMachine/Deepfake-audio-detection-V2</code>, lazy-loaded on first click) only analyzes the first 15 seconds on CPU. Phone compression, WhatsApp voice notes, and background noise lower accuracy sharply — never rely on an automated score alone.
+            </div>
+          </div>
+
+          <div class="cyber-panel spotlight">
+            <div class="card-header-row">
+              <h3>Defending Against AI Voice Clones</h3>
+              <span class="hud-sublabel mono">HUMAN PROTOCOL</span>
+            </div>
+            <p class="muted fin-lead">Only a few seconds of public social video can be used to synthesize a convincing voice. Use these verification habits instead of trying to "hear" AI flaws:</p>
+            <ul class="clean-list">
+              <li><strong>Hang up &amp; call back</strong> using a number you already saved — never the caller ID shown.</li>
+              <li><strong>Family / team safe word:</strong> agree on an offline passphrase for emergency or money requests.</li>
+              <li><strong>Out-of-band confirmation:</strong> verify urgent vendor invoice changes over a second independent channel.</li>
+              <li><strong>Watch for emotional hooks:</strong> panic ("I was arrested", "don't tell anyone") is the strongest warning sign.</li>
+            </ul>
+            <div class="fin-action-row">
+              <button type="button" class="btn btn-secondary" data-goto-inline="academy">Open Voice &amp; Deepfake Lesson</button>
+              <button type="button" class="btn btn-primary btn-glow" id="voice-log-btn">Log Voice Scam Incident</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Scam Intelligence Centre -->
+      <div class="fin-panel" id="fin-panel-patterns" hidden>
+        <div class="intel-toolbar">
+          <div class="intel-filters" role="group" aria-label="Filter scam advisories">
+            <button type="button" class="btn-chip active" data-intel-cat="all">All</button>
+            <button type="button" class="btn-chip" data-intel-cat="payments">Payments</button>
+            <button type="button" class="btn-chip" data-intel-cat="impersonation">Impersonation</button>
+            <button type="button" class="btn-chip" data-intel-cat="jobs">Jobs &amp; Tasks</button>
+            <button type="button" class="btn-chip" data-intel-cat="ai">AI &amp; Phishing</button>
+          </div>
+          <input type="search" id="intel-search" class="input intel-search" placeholder="Search patterns (e.g. UPI, voice, job)…" aria-label="Search scam intelligence" />
+        </div>
+        <div class="grid-2 timeline-grid" id="intel-grid"></div>
+        <div class="edu-footer-cta">
+          <button type="button" class="btn btn-secondary" data-goto-inline="academy">Open Cyber Awareness Academy</button>
+          <button type="button" class="btn btn-primary btn-glow" data-goto-inline="legal">Open Legal Playbook ↗</button>
+        </div>
+      </div>
+
+      <!-- Tab 6: Raw Email Header (SPF / DKIM / DMARC) Analyzer -->
+      <div class="fin-panel" id="fin-panel-headers" hidden>
+        <div class="cyber-panel spotlight">
+          <div class="card-header-row">
+            <h3>Email Header (SPF / DKIM / DMARC) Analyzer</h3>
+            <span class="ready-pill mono">● OFFLINE PARSE</span>
+          </div>
+          <p class="muted fin-lead">Paste raw email headers or the top of an <code>.eml</code> file to inspect authentication results, <code>Reply-To</code> / <code>Return-Path</code> mismatches, and server relay hops — zero DNS or network calls.</p>
+          <label class="field-label mono" for="hdr-input">Raw Email Headers</label>
+          <textarea id="hdr-input" class="input fin-textarea mono" rows="7" maxlength="50000" placeholder="From: ...&#10;Reply-To: ...&#10;Authentication-Results: ...&#10;Received: ..."></textarea>
+          <div class="fin-action-row">
+            <button type="button" class="btn btn-primary btn-glow" id="hdr-analyze-btn">Analyze Headers</button>
+            <button type="button" class="btn btn-secondary" id="hdr-sample-btn">Load Spoofed Sample</button>
+          </div>
+          <p class="error-banner" id="hdr-error" hidden></p>
+          <div id="hdr-results" class="hdr-results" hidden>
+            <div class="hdr-auth-grid mono" id="hdr-auth-grid"></div>
+            <div class="fin-indicators" id="hdr-indicators"></div>
+            <div class="hdr-hops">
+              <h4>Relay Hops (<span id="hdr-hop-count">0</span>)</h4>
+              <ol class="clean-list mono" id="hdr-hops-list"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 7: QR Code Safe Decoder -->
+      <div class="fin-panel" id="fin-panel-qr" hidden>
+        <div class="cyber-panel spotlight">
+          <div class="card-header-row">
+            <h3>QR Code Safe Decoder</h3>
+            <span class="ready-pill mono">● NEVER OPENS URL</span>
+          </div>
+          <p class="muted fin-lead">Upload an image containing a QR code (JPEG, PNG, WEBP). MinervaAI decodes the payload in memory and automatically runs any extracted link through the static Phishing URL Checker — never visiting the destination.</p>
+          <label class="field-label mono" for="qr-file-input">Select QR Code Image</label>
+          <input id="qr-file-input" class="input" type="file" accept="image/jpeg,image/png,image/webp" />
+          <div class="fin-action-row">
+            <button type="button" class="btn btn-primary btn-glow" id="qr-decode-btn">Decode QR Safely</button>
+          </div>
+          <p class="error-banner" id="qr-error" hidden></p>
+          <div id="qr-results" class="qr-results" hidden></div>
+        </div>
+      </div>
+
+      <!-- Shared Live Assessment Results Panel -->
+      <div class="cyber-panel fin-results spotlight" id="fin-results" hidden>
+        <div class="result-topbar fin-res-head">
+          <div>
+            <p class="eyebrow mono" id="fin-res-eyebrow">// ASSESSMENT RESULT</p>
+            <h2 id="fin-res-label">—</h2>
+            <p class="muted" id="fin-res-meta"></p>
+          </div>
+          <div class="fin-score-box mono">
+            <span class="fin-score-num" id="fin-res-score">0</span>
+            <span class="fin-score-unit">/ 100 SIGNAL</span>
+          </div>
+        </div>
+
+        <div class="meter-track fin-meter" aria-label="Heuristic indicator level">
+          <div class="meter-fill" id="fin-res-fill"></div>
+        </div>
+
+        <div class="fin-res-grid">
+          <div>
+            <h3>Signal Breakdown by Category</h3>
+            <canvas id="fin-signal-chart" class="data-chart-canvas fin-canvas" width="480" height="165" aria-label="Financial signal category chart"></canvas>
+            <div id="fin-urls-wrap" hidden>
+              <h3>Embedded URLs Inspected (Statically)</h3>
+              <ul class="clean-list mono" id="fin-urls-list"></ul>
+            </div>
+          </div>
+          <div>
+            <h3>Observed Indicators</h3>
+            <div class="fin-indicators" id="fin-indicators"></div>
+          </div>
+        </div>
+
+        <div class="grid-2 fin-res-foot">
+          <div>
+            <h3>Recommended Next Steps</h3>
+            <ul class="clean-list" id="fin-recs"></ul>
+          </div>
+          <div class="callout callout-warn">
+            <strong>Limitations &amp; Responsible AI Note</strong>
+            <ul class="clean-list" id="fin-limits"></ul>
+          </div>
+        </div>
+
+        <div class="fin-action-row">
+          <button type="button" class="btn btn-primary btn-glow" id="fin-log-vault-btn">Log to Identity Vault</button>
+          <button type="button" class="btn btn-secondary" id="fin-copy-json-btn">Copy JSON Report</button>
+        </div>
+      </div>
+
+      <div class="edu-footer-cta">
+        <button type="button" class="btn btn-secondary" data-goto-inline="landing">← Back to Overview</button>
+        <button type="button" class="btn btn-secondary" data-goto-inline="legal">Reporting &amp; Legal Steps ↗</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 9: LEGAL RIGHTS & ACTION PLAYBOOK ==================== -->
+    <section id="view-legal" class="view" aria-labelledby="legal-title" hidden>
+      <div class="edu-hero cyber-panel">
+        <img src="/static/assets/closing-refract.jpg" alt="Editorial three-quarter portrait with liquid-chrome ribbons" class="edu-hero-img" />
+        <div class="edu-hero-fade" aria-hidden="true"></div>
+        <div class="edu-hero-copy">
+          <div class="edu-lang-row">
+            <p class="eyebrow">// 02 · LEGAL RIGHTS &amp; ACTION PLAYBOOK</p>
+            <div class="lang-toggle mono" role="group" aria-label="Language toggle">
+              <button type="button" class="btn-chip active" data-lang="en">EN</button>
+              <button type="button" class="btn-chip" data-lang="hi">हिंदी</button>
+            </div>
+          </div>
+          <h1 id="legal-title" class="scramble-heading">Legal Steps &amp; Reporting</h1>
+          <p class="page-lead" id="legal-lead">A calm, structured guide to preserving evidence, contacting official portals, and understanding global protections against impersonation and synthetic media.</p>
+          <div class="callout callout-warn legal-disclaimer" id="legal-disclaimer">
+            <strong>Disclaimer:</strong> Informational guidance only — MinervaAI does <strong>not</strong> provide legal advice, guarantee outcomes, or replace law enforcement / qualified counsel.
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Legal Response Timeline -->
+      <div class="grid-2 timeline-grid">
+        <article class="cyber-panel step-card spotlight">
+          <span class="manifest-num mono">01</span>
+          <h3 id="leg-s1-t">Preserve Evidence Before Reporting</h3>
+          <p class="muted" id="leg-s1-d">Never crop or compress original screenshots. Record the exact URL, username, UTC timestamp, and generate a <strong>SHA-256 fingerprint</strong> in Forensics Lab to prove files weren't altered.</p>
+          <button type="button" class="btn btn-secondary" data-goto-inline="forensics">Open Forensics Lab (SHA-256) ↗</button>
+        </article>
+
+        <article class="cyber-panel step-card spotlight">
+          <span class="manifest-num mono">02</span>
+          <h3 id="leg-s2-t">File Platform Takedown Reports</h3>
+          <p class="muted" id="leg-s2-d">Use each platform's official impersonation, copyright, or non-consensual imagery form first — most platforms respond fastest to direct report IDs backed by clear timestamps.</p>
+          <button type="button" class="btn btn-secondary" data-goto-inline="protect">Open Takedown Draft Generator ↗</button>
+        </article>
+
+        <article class="cyber-panel step-card spotlight">
+          <span class="manifest-num mono">03</span>
+          <h3 id="leg-s3-t">Report Financial / Identity Crimes</h3>
+          <p class="muted" id="leg-s3-d">If money, threats, extortion, or government impersonation ("digital arrest", fake officials) are involved, report immediately to your national cybercrime portal and bank fraud line.</p>
+          <span class="mono neon-cyan">INDIA: CALL 1930 · US: IC3.GOV</span>
+        </article>
+
+        <article class="cyber-panel step-card spotlight">
+          <span class="manifest-num mono">04</span>
+          <h3>Consult Qualified Legal Counsel</h3>
+          <p class="muted">For defamation, sustained harassment, commercial harm, or subpoenas/preservation orders, share your exported MinervaAI JSON dossier with a licensed cyber-law attorney.</p>
+          <button type="button" class="btn btn-secondary" data-goto-inline="history">Export Report Archive ↗</button>
+        </article>
+      </div>
+
+      <!-- Verified Official Reporting Portals -->
+      <div class="cyber-panel fx-section spotlight">
+        <p class="eyebrow">// VERIFIED OFFICIAL PORTALS</p>
+        <h2>Direct Government &amp; Safety Reporting Channels</h2>
+        <div class="portal-grid">
+          <a class="portal-tile" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">
+            <span class="mono neon-cyan">INDIA · NCRP</span>
+            <strong>cybercrime.gov.in</strong>
+            <span>National Cyber Crime Reporting Portal + toll-free <strong>1930</strong> financial fraud helpline.</span>
+          </a>
+          <a class="portal-tile" href="https://www.ic3.gov/" target="_blank" rel="noopener noreferrer">
+            <span class="mono neon-cyan">USA · FBI</span>
+            <strong>ic3.gov</strong>
+            <span>FBI Internet Crime Complaint Center for cyber fraud, impersonation, and extortion.</span>
+          </a>
+          <a class="portal-tile" href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener noreferrer">
+            <span class="mono neon-magenta">USA · FTC</span>
+            <strong>reportfraud.ftc.gov</strong>
+            <span>Federal Trade Commission portal for imposter scams, identity theft, and consumer fraud.</span>
+          </a>
+          <a class="portal-tile" href="https://stopncii.org/" target="_blank" rel="noopener noreferrer">
+            <span class="mono neon-violet">GLOBAL · SAFETY</span>
+            <strong>stopncii.org</strong>
+            <span>Hash-based removal tool for non-consensual intimate images (devices hash locally).</span>
+          </a>
+          <a class="portal-tile" href="https://takeitdown.ncmec.org/" target="_blank" rel="noopener noreferrer">
+            <span class="mono neon-violet">GLOBAL · MINORS</span>
+            <strong>takeitdown.ncmec.org</strong>
+            <span>Free NCMEC service helping remove or stop sharing of explicit images of minors.</span>
+          </a>
+          <a class="portal-tile" href="https://www.europol.europa.eu/report-a-crime" target="_blank" rel="noopener noreferrer">
+            <span class="mono neon-cyan">EUROPE · EUROPOL</span>
+            <strong>europol.europa.eu</strong>
+            <span>Directory of national European Union cybercrime reporting authorities.</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Global Legal Frameworks Table -->
+      <div class="cyber-panel fx-section spotlight">
+        <p class="eyebrow">// GLOBAL LEGAL LANDSCAPE</p>
+        <h2>Relevant Frameworks for Impersonation &amp; Synthetic Media</h2>
+        <div class="fx-table-wrap">
+          <table class="fx-table">
+            <thead><tr><th>Jurisdiction</th><th>Key Law / Framework</th><th>Relevance to Identity &amp; AI Media</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>India</strong></td>
+                <td><code>IT Act, 2000</code> (Sec 66D, 66E, 67) &amp; IT Rules, 2021</td>
+                <td>Covers cheating by personation using computer resources (66D), privacy violation (66E), and platform takedown/grievance timelines for unlawful impersonation or altered media.</td>
+              </tr>
+              <tr>
+                <td><strong>United States</strong></td>
+                <td><code>FTC Act Sec. 5</code>, state likeness/deepfake statutes</td>
+                <td>Covers deceptive impersonation/fraud practices plus state-level protections against unauthorized synthetic intimate imagery and commercial likeness misuse.</td>
+              </tr>
+              <tr>
+                <td><strong>European Union</strong></td>
+                <td><code>EU AI Act</code> (Art. 50) &amp; <code>GDPR</code> (Art. 17)</td>
+                <td>Transparency duties for synthetic/deepfake content disclosure alongside personal-data rights including access and erasure where applicable.</td>
+              </tr>
+              <tr>
+                <td><strong>United Kingdom</strong></td>
+                <td><code>Online Safety Act 2023</code></td>
+                <td>Places duties on platforms regarding illegal content and non-consensual intimate image sharing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fx-note muted">Laws evolve rapidly and vary by jurisdiction and facts. Always verify current statutes with an official government resource or licensed attorney.</p>
+      </div>
+
+      <div class="edu-footer-cta">
+        <button type="button" class="btn btn-secondary" data-goto-inline="landing">← Back to Overview</button>
+        <button type="button" class="btn btn-primary btn-glow" data-goto-inline="academy">Open Cyber Academy ↗</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: REPORT DETAIL ==================== -->
+    <section id="view-result" class="view" aria-labelledby="result-title" hidden>
+      <div class="result-topbar">
+        <div>
+          <p class="eyebrow">// REPORT · <code id="res-report-id">—</code> <button type="button" class="copy-btn" id="btn-copy-id">COPY</button></p>
+          <h1 id="result-title" class="scramble-heading">Result summary</h1>
+        </div>
+        <div class="result-top-actions">
+          <button type="button" class="btn btn-secondary" id="btn-log-from-report">Log to Vault</button>
+          <button type="button" class="btn btn-secondary" id="btn-download-json">Download JSON</button>
+          <button type="button" class="btn btn-primary btn-glow" id="btn-analyze-another">Scan another</button>
+        </div>
+      </div>
+
+      <div id="res-simulated-banner" class="callout callout-sim cyber-panel" hidden>
+        <strong>SIMULATED PREVIEW — NOT A REAL MODEL PREDICTION</strong>
+        <p>This report was generated deterministically to verify the upload, validation, scanning UI, and explanation workflow while PyTorch/Smaug dependencies are not yet installed.</p>
+      </div>
+
+      <div class="result-grid">
+        <div class="cyber-panel result-image-card spotlight">
+          <div class="result-image-wrap" id="res-image-wrap">
+            <img id="res-image" alt="Analyzed image" />
+            <div class="no-preview-note" id="res-no-preview" hidden>Image not retained — metadata-only archive record.</div>
+          </div>
+          <dl class="meta-list" id="res-image-meta"></dl>
+        </div>
+
+        <div class="result-main-col">
+          <div class="cyber-panel result-summary-card spotlight">
+            <div class="prediction-row">
+              <span class="prediction-badge" id="res-badge">—</span>
+              <span class="status-tag mono">STATUS: <strong id="res-status">completed</strong></span>
+            </div>
+            <div class="gauge-layout">
+              <div class="radial-gauge" aria-hidden="true">
+                <svg viewBox="0 0 140 140" class="gauge-svg">
+                  <circle cx="70" cy="70" r="56" class="gauge-bg"></circle>
+                  <circle cx="70" cy="70" r="56" class="gauge-arc" id="res-gauge-arc"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-num mono" id="res-score-value">0.000</span>
+                  <span class="gauge-lbl" id="res-score-label">SCORE</span>
+                </div>
+              </div>
+              <div class="gauge-details">
+                <h2 id="res-headline">—</h2>
+                <div class="meter-track" role="img" id="res-meter-aria">
+                  <div class="meter-fill" id="res-meter-fill"></div>
+                  <div class="meter-threshold" id="res-meter-threshold"></div>
+                </div>
+                <div class="meter-labels mono">
+                  <span>0.00</span>
+                  <span>THRESH: <strong id="res-threshold">0.50</strong></span>
+                  <span>1.00</span>
+                </div>
+                <p class="score-semantics" id="res-score-semantics"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cyber-panel explain-card spotlight">
+            <h3>Decision Basis &amp; Threshold Graph</h3>
+            <p class="muted graph-lead">Plots the exact returned score relative to the decision threshold and uncertainty zones (no invented sub-scores).</p>
+            <canvas id="res-band-graph" class="data-chart-canvas" width="640" height="145" aria-label="Prediction score relative to threshold bands"></canvas>
+
+            <div class="pipeline-strip mono" aria-label="Actual analysis pipeline executed">
+              <div class="pipe-step done"><span>01</span><strong>MAGIC BYTES</strong></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step done"><span>02</span><strong>SIZE/MP GATE</strong></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step done"><span>03</span><strong>RGB DECODE</strong></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step done"><span id="pipe-mode-tag">04</span><strong id="pipe-model-tag">DETECTOR</strong></div>
+              <div class="pipe-arrow">→</div>
+              <div class="pipe-step done"><span>05</span><strong>THRESHOLD</strong></div>
+            </div>
+
+            <h3>Score Band Explainability Legend</h3>
+            <div class="band-legend mono">
+              <div class="band-item band-low"><span class="band-swatch"></span><strong>0.00–0.15</strong><span>Lower AI signal</span></div>
+              <div class="band-item band-mid"><span class="band-swatch"></span><strong>0.16–0.49</strong><span>Borderline / Inconclusive</span></div>
+              <div class="band-item band-warn"><span class="band-swatch"></span><strong>0.50–0.84</strong><span>Moderate AI signal</span></div>
+              <div class="band-item band-high"><span class="band-swatch"></span><strong>0.85–1.00</strong><span>Higher AI signal</span></div>
+            </div>
+            <h3>What did the model predict &amp; what does the score mean?</h3>
+            <p id="res-explanation"></p>
+            <h3>What are the limitations?</h3>
+            <ul class="clean-list" id="res-limitations"></ul>
+            <h3>What can you reasonably do next?</h3>
+            <ul class="clean-list" id="res-next-steps"></ul>
+          </div>
+
+          <div class="cyber-panel model-meta-card spotlight">
+            <h3>Model &amp; analysis telemetry</h3>
+            <dl class="meta-grid" id="res-model-meta"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>MINERVAAI</strong> — Never blindly trust an AI prediction. Understand what a model can indicate, what remains uncertain, and what sensible next steps are available.</p>
+      <p class="footer-note mono">[ CTRL+K · COMMANDS ] &nbsp; [ M · CYBER / PAPER ] &nbsp; [ 1–5 · SWITCH MODULES ]</p>
+    </div>
+  </footer>
+
+  <!-- Floating Frosted Glass Dock -->
+  <nav class="floating-dock" aria-label="Workspace dock">
+    <button type="button" class="dock-item nav-link active" data-view="landing"><span class="dock-sq" aria-hidden="true"></span><span>Overview</span></button>
+    <button type="button" class="dock-item nav-link" data-view="detect"><span class="dock-sq" aria-hidden="true"></span><span>Detect</span></button>
+    <button type="button" class="dock-item nav-link" data-view="forensics"><span class="dock-sq" aria-hidden="true"></span><span>Forensics</span></button>
+    <button type="button" class="dock-item nav-link" data-view="financial"><span class="dock-sq" aria-hidden="true"></span><span>Finance</span></button>
+    <button type="button" class="dock-item nav-link" data-view="history"><span class="dock-sq" aria-hidden="true"></span><span>History</span><span class="nav-count" id="nav-history-count">0</span></button>
+    <button type="button" class="dock-item nav-link" data-view="protect"><span class="dock-sq" aria-hidden="true"></span><span>Vault</span><span class="nav-count" id="nav-incident-count">0</span></button>
+    <button type="button" class="dock-item nav-link" data-view="settings"><span class="dock-sq" aria-hidden="true"></span><span>Settings</span></button>
+    <button type="button" class="dock-item nav-link" data-view="result" id="nav-result" hidden><span class="dock-sq" aria-hidden="true"></span><span>Report</span></button>
+  </nav>
+
+  <!-- Quick Command Palette -->
+  <div class="modal-backdrop" id="palette-backdrop" hidden>
+    <div class="modal cyber-panel" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <div class="modal-head">
+        <strong id="palette-title">// QUICK COMMANDS</strong>
+        <button type="button" class="btn-icon-close" id="palette-close" aria-label="Close">✕</button>
+      </div>
+      <div class="palette-list">
+        <button type="button" class="palette-item" data-action="goto-landing"><span>Go to Overview</span><code>1</code></button>
+        <button type="button" class="palette-item" data-action="goto-detect"><span>Open Detection Lab</span><code>2</code></button>
+        <button type="button" class="palette-item" data-action="goto-forensics"><span>Open Forensics Lab</span><code>6</code></button>
+        <button type="button" class="palette-item" data-action="goto-academy"><span>Open Cyber Awareness Academy</span><code>7</code></button>
+        <button type="button" class="palette-item" data-action="goto-legal"><span>Open Legal Rights Playbook</span><code>8</code></button>
+        <button type="button" class="palette-item" data-action="goto-financial"><span>Open Financial Safety Centre</span><code>9</code></button>
+        <button type="button" class="palette-item" data-action="goto-history"><span>Open Analysis History</span><code>3</code></button>
+        <button type="button" class="palette-item" data-action="goto-protect"><span>Open Identity Vault</span><code>4</code></button>
+        <button type="button" class="palette-item" data-action="goto-settings"><span>Open Settings</span><code>5</code></button>
+        <button type="button" class="palette-item" data-action="toggle-theme"><span>Toggle Cyber / Paper polarity</span><code>M</code></button>
+        <button type="button" class="palette-item" data-action="open-diag"><span>Inspect live API diagnostics</span><code>D</code></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Diagnostics Drawer -->
+  <div class="modal-backdrop" id="diag-backdrop" hidden>
+    <div class="modal cyber-panel modal-wide" role="dialog" aria-modal="true" aria-labelledby="diag-title">
+      <div class="modal-head">
+        <strong id="diag-title">// LIVE TELEMETRY · <code>GET /api/health</code></strong>
+        <button type="button" class="btn-icon-close" id="diag-close" aria-label="Close">✕</button>
+      </div>
+      <pre class="diag-pre" id="diag-json">Loading…</pre>
+    </div>
+  </div>
+
+  <!-- Local Account Auth Modal -->
+  <div class="modal-backdrop" id="auth-backdrop" hidden>
+    <div class="modal cyber-panel" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-head">
+        <strong id="auth-modal-title">// MINERVAAI ACCOUNT</strong>
+        <button type="button" class="btn-icon-close" id="auth-close" aria-label="Close">✕</button>
+      </div>
+
+      <div id="auth-signed-out">
+        <div class="fin-tabs auth-tabs" role="tablist">
+          <button type="button" class="fin-tab active" id="auth-tab-login" role="tab" aria-selected="true">Sign In</button>
+          <button type="button" class="fin-tab" id="auth-tab-register" role="tab" aria-selected="false">Create Account</button>
+        </div>
+        <form id="auth-form">
+          <div id="auth-name-wrap" hidden>
+            <label class="field-label mono" for="auth-name">Display Name</label>
+            <input id="auth-name" class="input" type="text" maxlength="80" autocomplete="name" placeholder="Your name" />
+          </div>
+          <label class="field-label mono" for="auth-email">Email Address</label>
+          <input id="auth-email" class="input" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com" />
+          <label class="field-label mono" for="auth-password">Password (8+ chars)</label>
+          <input id="auth-password" class="input" type="password" minlength="8" maxlength="128" required autocomplete="current-password" placeholder="••••••••" />
+          <p class="error-banner" id="auth-error" hidden></p>
+          <div class="fin-action-row">
+            <button type="submit" class="btn btn-primary btn-glow" id="auth-submit-btn">Sign In</button>
+          </div>
+          <p class="muted auth-note">Passwords are salted &amp; hashed with <code>scrypt</code> locally in SQLite. Sessions use <code>HttpOnly; SameSite=Lax</code> cookies.</p>
+        </form>
+      </div>
+
+      <div id="auth-signed-in" hidden>
+        <p class="eyebrow mono">// ACTIVE SESSION</p>
+        <h3 id="auth-user-name">—</h3>
+        <p class="muted mono" id="auth-user-email">—</p>
+        <div class="fin-action-row">
+          <button type="button" class="btn btn-danger" id="auth-logout-btn">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="hacker-overlay mono" id="hacker-overlay" aria-hidden="true">
+    <span id="hacker-stream-text"></span>
+  </div>
+  <div class="sector-hud mono" id="sector-hud" aria-hidden="true">
+    <span class="sector-dot"></span>
+    <span id="sector-hex">0x0000</span>
+    <span id="sector-label">SEC.01 // HERO</span>
+    <span id="sector-pct">00%</span>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

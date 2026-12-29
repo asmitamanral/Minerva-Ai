@@ -1,0 +1,10 @@
+# Optional ML inference dependencies for abacusai/Smaug-AI-Image-Detector
+# Verified against pinned commit c7c95951e04a87b884a4ad479401b1128c3903bd (smaug_image_detect.py)
+# Install CPU-only PyTorch on non-CUDA laptops to save disk & bandwidth:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2.0
+torchvision>=0.17.0
+sentence-transformers>=3.0.0
+transformers>=4.45.0
+huggingface_hub>=0.25.0
+safetensors>=0.4.5
